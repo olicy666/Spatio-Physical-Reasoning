@@ -9,6 +9,16 @@
 > **From Passive Observation to Active Physical Interaction**: An end-to-end simulation, modeling, and benchmarking codebase for open-world embodied manipulation under visually ambiguous, cross-appearance, and non-stationary hidden physics.
 
 <p align="center">
+  <a href="https://huggingface.co/datasets/ShowRison/Spatio-Physical-Reasoning"><strong>🤗 Dataset &amp; Checkpoints (HuggingFace)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#key-verified-results"><strong>Benchmarks</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#quick-start"><strong>Quick Start</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#google-colab-notebooks-notebooks"><strong>Colab Notebooks</strong></a>
+</p>
+
+<p align="center">
   <img src="assets/teaser_franka_showcase.png" alt="7-DoF Franka Emika Panda MuJoCo Showcase" width="100%">
 </p>
 
