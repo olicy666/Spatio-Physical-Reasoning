@@ -1,0 +1,252 @@
+{
+  "suite1_multimodal": {
+    "all_safe_bimodal": {
+      "trials": 200,
+      "v1_moment_false_alarm_rate": 0.14,
+      "v2_exact_false_alarm_rate": 0.0
+    },
+    "skewed_bimodal_hazard": {
+      "trials": 1000,
+      "v1_missed_probe_rate": 1.0,
+      "v1_catastrophic_rate": 0.061,
+      "v2_missed_probe_rate": 0.0,
+      "v2_catastrophic_rate": 0.0
+    }
+  },
+  "suite2_large_k": {
+    "scaling_table": [
+      {
+        "K": 2,
+        "success_rate": 1.0,
+        "mean_probes": 1.0,
+        "always_probe_baseline": 2.0,
+        "probe_reduction_pct": 50.0,
+        "median_update_ms": 0.227,
+        "p95_update_ms": 0.274,
+        "max_doubly_stochastic_err": 0.0,
+        "max_exact_diff_first_probe": 0.0
+      },
+      {
+        "K": 4,
+        "success_rate": 1.0,
+        "mean_probes": 2.05,
+        "always_probe_baseline": 4.0,
+        "probe_reduction_pct": 48.8,
+        "median_update_ms": 0.29,
+        "p95_update_ms": 10.981,
+        "max_doubly_stochastic_err": 7.28e-12,
+        "max_exact_diff_first_probe": 1.11e-16
+      },
+      {
+        "K": 6,
+        "success_rate": 1.0,
+        "mean_probes": 3.45,
+        "always_probe_baseline": 6.0,
+        "probe_reduction_pct": 42.5,
+        "median_update_ms": 0.631,
+        "p95_update_ms": 1.298,
+        "max_doubly_stochastic_err": 5.61e-12,
+        "max_exact_diff_first_probe": 1.11e-15
+      },
+      {
+        "K": 8,
+        "success_rate": 1.0,
+        "mean_probes": 5.05,
+        "always_probe_baseline": 8.0,
+        "probe_reduction_pct": 36.9,
+        "median_update_ms": 0.741,
+        "p95_update_ms": 1.712,
+        "max_doubly_stochastic_err": 7.86e-12,
+        "max_exact_diff_first_probe": null
+      },
+      {
+        "K": 12,
+        "success_rate": 1.0,
+        "mean_probes": 6.3,
+        "always_probe_baseline": 12.0,
+        "probe_reduction_pct": 47.5,
+        "median_update_ms": 0.943,
+        "p95_update_ms": 1.819,
+        "max_doubly_stochastic_err": 9.87e-12,
+        "max_exact_diff_first_probe": null
+      },
+      {
+        "K": 20,
+        "success_rate": 1.0,
+        "mean_probes": 11.22,
+        "always_probe_baseline": 20.0,
+        "probe_reduction_pct": 43.9,
+        "median_update_ms": 1.419,
+        "p95_update_ms": 2.511,
+        "max_doubly_stochastic_err": 9.69e-12,
+        "max_exact_diff_first_probe": null
+      },
+      {
+        "K": 32,
+        "success_rate": 1.0,
+        "mean_probes": 17.85,
+        "always_probe_baseline": 32.0,
+        "probe_reduction_pct": 44.2,
+        "median_update_ms": 2.053,
+        "p95_update_ms": 3.036,
+        "max_doubly_stochastic_err": 9.51e-12,
+        "max_exact_diff_first_probe": null
+      }
+    ]
+  },
+  "suite3_compound_detachment": {
+    "in_place": {
+      "episodes": 150,
+      "routing_success_rate": 0.7467,
+      "unmutated_entity_corruption_rate": 0.6267,
+      "cascading_false_conflict_rate": 0.3733,
+      "retroactive_attribution_rate": 0.0
+    },
+    "detach_on_ambiguous": {
+      "episodes": 150,
+      "routing_success_rate": 1.0,
+      "unmutated_entity_corruption_rate": 0.0,
+      "cascading_false_conflict_rate": 0.0,
+      "retroactive_attribution_rate": 1.0
+    }
+  },
+  "suite4_noisy_vlm": {
+    "vlm_error_0pct": {
+      "naive_vlm": {
+        "success_mean": 0.83,
+        "success_std": 0.0542,
+        "irrev_fail_mean": 0.005,
+        "probes_mean": 0.17,
+        "vlm_fault_diagnosis_acc": null,
+        "secret_refill_diagnosis_acc": 0.0
+      },
+      "physmem_v1": {
+        "success_mean": 1.0,
+        "success_std": 0.0,
+        "irrev_fail_mean": 0.0,
+        "probes_mean": 0.17,
+        "vlm_fault_diagnosis_acc": null,
+        "secret_refill_diagnosis_acc": 0.0
+      },
+      "physmem_v2_reconcile": {
+        "success_mean": 1.0,
+        "success_std": 0.0,
+        "irrev_fail_mean": 0.0,
+        "probes_mean": 0.17,
+        "vlm_fault_diagnosis_acc": null,
+        "secret_refill_diagnosis_acc": 1.0
+      },
+      "physmem_v2_risk_gated": {
+        "success_mean": 1.0,
+        "success_std": 0.0,
+        "irrev_fail_mean": 0.0,
+        "probes_mean": 1.0,
+        "vlm_fault_diagnosis_acc": null,
+        "secret_refill_diagnosis_acc": 1.0
+      }
+    },
+    "vlm_error_15pct": {
+      "naive_vlm": {
+        "success_mean": 0.585,
+        "success_std": 0.0602,
+        "irrev_fail_mean": 0.15,
+        "probes_mean": 0.22,
+        "vlm_fault_diagnosis_acc": 0.0,
+        "secret_refill_diagnosis_acc": 0.0
+      },
+      "physmem_v1": {
+        "success_mean": 0.86,
+        "success_std": 0.0335,
+        "irrev_fail_mean": 0.14,
+        "probes_mean": 0.22,
+        "vlm_fault_diagnosis_acc": 0.0,
+        "secret_refill_diagnosis_acc": 0.0
+      },
+      "physmem_v2_reconcile": {
+        "success_mean": 0.86,
+        "success_std": 0.0335,
+        "irrev_fail_mean": 0.14,
+        "probes_mean": 0.22,
+        "vlm_fault_diagnosis_acc": 0.6154,
+        "secret_refill_diagnosis_acc": 1.0
+      },
+      "physmem_v2_risk_gated": {
+        "success_mean": 1.0,
+        "success_std": 0.0,
+        "irrev_fail_mean": 0.0,
+        "probes_mean": 1.02,
+        "vlm_fault_diagnosis_acc": 1.0,
+        "secret_refill_diagnosis_acc": 1.0
+      }
+    },
+    "vlm_error_30pct": {
+      "naive_vlm": {
+        "success_mean": 0.495,
+        "success_std": 0.0694,
+        "irrev_fail_mean": 0.2,
+        "probes_mean": 0.2,
+        "vlm_fault_diagnosis_acc": 0.0,
+        "secret_refill_diagnosis_acc": 0.0
+      },
+      "physmem_v1": {
+        "success_mean": 0.805,
+        "success_std": 0.0647,
+        "irrev_fail_mean": 0.195,
+        "probes_mean": 0.2,
+        "vlm_fault_diagnosis_acc": 0.0,
+        "secret_refill_diagnosis_acc": 0.0
+      },
+      "physmem_v2_reconcile": {
+        "success_mean": 0.805,
+        "success_std": 0.0647,
+        "irrev_fail_mean": 0.195,
+        "probes_mean": 0.2,
+        "vlm_fault_diagnosis_acc": 0.6885,
+        "secret_refill_diagnosis_acc": 1.0
+      },
+      "physmem_v2_risk_gated": {
+        "success_mean": 1.0,
+        "success_std": 0.0,
+        "irrev_fail_mean": 0.0,
+        "probes_mean": 1.015,
+        "vlm_fault_diagnosis_acc": 0.9836,
+        "secret_refill_diagnosis_acc": 1.0
+      }
+    },
+    "vlm_error_50pct": {
+      "naive_vlm": {
+        "success_mean": 0.335,
+        "success_std": 0.0379,
+        "irrev_fail_mean": 0.32,
+        "probes_mean": 0.175,
+        "vlm_fault_diagnosis_acc": 0.0,
+        "secret_refill_diagnosis_acc": 0.0
+      },
+      "physmem_v1": {
+        "success_mean": 0.68,
+        "success_std": 0.0647,
+        "irrev_fail_mean": 0.32,
+        "probes_mean": 0.175,
+        "vlm_fault_diagnosis_acc": 0.0,
+        "secret_refill_diagnosis_acc": 0.0
+      },
+      "physmem_v2_reconcile": {
+        "success_mean": 0.68,
+        "success_std": 0.0647,
+        "irrev_fail_mean": 0.32,
+        "probes_mean": 0.175,
+        "vlm_fault_diagnosis_acc": 0.6837,
+        "secret_refill_diagnosis_acc": 1.0
+      },
+      "physmem_v2_risk_gated": {
+        "success_mean": 1.0,
+        "success_std": 0.0,
+        "irrev_fail_mean": 0.0,
+        "probes_mean": 1.05,
+        "vlm_fault_diagnosis_acc": 1.0,
+        "secret_refill_diagnosis_acc": 1.0
+      }
+    }
+  },
+  "elapsed_s": 7.5
+}

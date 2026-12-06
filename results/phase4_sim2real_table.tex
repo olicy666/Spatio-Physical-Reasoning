@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Sim-to-Real Closed-Loop Calibration under Severe Reality Gap (+22\% torque gain, +0.95\,N bias, $-28\%$ stiffness, +0.16 friction; 8 physical weight anchors + 80 unlabeled trajectories).}
+\label{tab:sim2real}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Calibration Regime} & \textbf{Mass MAE (kg) $\downarrow$} & \textbf{Mass $R^2$ $\uparrow$} & \textbf{Fwd $R^2$ $\uparrow$} & \textbf{Risk AUC $\uparrow$} & \textbf{Task Succ (\%) $\uparrow$} & \textbf{Irrev. Fail (\%) $\downarrow$} \\
+\midrule
+Sim-Only Zero-Shot & 0.298 & 0.099 & -0.044 & 0.881 & 96.2 & 3.8 \\
+Unanchored Cycle Only & 0.309 & 0.167 & 0.290 & 0.815 & 96.2 & 3.8 \\
+Unfiltered Admission (Corrupt L1) & 0.314 & -0.174 & 0.496 & 0.845 & 85.0 & 13.1 \\
+Anchored Cycle + Replay (8 Weights) & 0.196 & 0.576 & 0.729 & 0.919 & 99.4 & 0.6 \\
+\textbf{Full Closed-Loop (+BayesSim)} & \textbf{0.050} & \textbf{0.969} & \textbf{0.968} & \textbf{0.940} & \textbf{100.0} & \textbf{0.0} \\
+\bottomrule
+\end{tabular}
+\end{table*}

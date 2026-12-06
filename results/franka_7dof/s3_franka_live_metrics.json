@@ -1,0 +1,383 @@
+{
+  "robot": "Franka Emika Panda (100% Physical 7-DoF OSC + Real EGL Depth + Real Physical Remediation + Unbroken Q4 + LIVE Qwen3-VL-4B)",
+  "zero_oracle_remediation": true,
+  "real_egl_depth_pc": true,
+  "unbroken_single_tabletop_q4": true,
+  "live_vlm_physical_stop_acc_pct": 56.5,
+  "n_seeds": 5,
+  "tasks_per_seed": 80,
+  "total_tasks_per_method": 400,
+  "total_episodes": 2400,
+  "live_vlm_calls": 1200,
+  "vlm_inference_sec": 275.8,
+  "total_minutes": 12.17,
+  "methods": {
+    "open_loop_vlm": {
+      "label": "Open-Loop Base VLM",
+      "succ_mean": 27.25,
+      "succ_ci95": 5.19,
+      "irrev_mean": 39.0,
+      "irrev_ci95": 7.87,
+      "probes_mean": 0.0,
+      "probes_ci95": 0.0,
+      "per_quad_succ_pct": {
+        "Q1_opaque": 37.0,
+        "Q2_clear": 34.0,
+        "Q3_articulated": 33.0,
+        "Q4_chained": 5.0
+      },
+      "failures": {
+        "latch_snap": 68,
+        "hazard_spill": 85,
+        "crush": 2,
+        "tip": 1,
+        "safe_stall": 135
+      },
+      "seed_rows": [
+        {
+          "seed": 0,
+          "succ_pct": 27.500000000000004,
+          "irrev_pct": 40.0,
+          "probes": 0.0
+        },
+        {
+          "seed": 1,
+          "succ_pct": 30.0,
+          "irrev_pct": 40.0,
+          "probes": 0.0
+        },
+        {
+          "seed": 2,
+          "succ_pct": 22.5,
+          "irrev_pct": 46.25,
+          "probes": 0.0
+        },
+        {
+          "seed": 3,
+          "succ_pct": 32.5,
+          "irrev_pct": 28.749999999999996,
+          "probes": 0.0
+        },
+        {
+          "seed": 4,
+          "succ_pct": 23.75,
+          "irrev_pct": 40.0,
+          "probes": 0.0
+        }
+      ]
+    },
+    "fixed_reactive": {
+      "label": "Fixed-Gain Reactive",
+      "succ_mean": 36.25,
+      "succ_ci95": 2.45,
+      "irrev_mean": 21.5,
+      "irrev_ci95": 1.3,
+      "probes_mean": 0.0,
+      "probes_ci95": 0.0,
+      "per_quad_succ_pct": {
+        "Q1_opaque": 61.0,
+        "Q2_clear": 63.0,
+        "Q3_articulated": 18.0,
+        "Q4_chained": 3.0
+      },
+      "failures": {
+        "latch_snap": 0,
+        "hazard_spill": 0,
+        "crush": 85,
+        "tip": 1,
+        "safe_stall": 169
+      },
+      "seed_rows": [
+        {
+          "seed": 0,
+          "succ_pct": 36.25,
+          "irrev_pct": 21.25,
+          "probes": 0.0
+        },
+        {
+          "seed": 1,
+          "succ_pct": 37.5,
+          "irrev_pct": 22.5,
+          "probes": 0.0
+        },
+        {
+          "seed": 2,
+          "succ_pct": 38.75,
+          "irrev_pct": 22.5,
+          "probes": 0.0
+        },
+        {
+          "seed": 3,
+          "succ_pct": 35.0,
+          "irrev_pct": 20.0,
+          "probes": 0.0
+        },
+        {
+          "seed": 4,
+          "succ_pct": 33.75,
+          "irrev_pct": 21.25,
+          "probes": 0.0
+        }
+      ]
+    },
+    "asid_always": {
+      "label": "Always-Probe ASID",
+      "succ_mean": 57.0,
+      "succ_ci95": 2.82,
+      "irrev_mean": 25.5,
+      "irrev_ci95": 2.82,
+      "probes_mean": 1.145,
+      "probes_ci95": 0.014,
+      "per_quad_succ_pct": {
+        "Q1_opaque": 90.0,
+        "Q2_clear": 82.0,
+        "Q3_articulated": 33.0,
+        "Q4_chained": 23.0
+      },
+      "failures": {
+        "latch_snap": 68,
+        "hazard_spill": 0,
+        "crush": 33,
+        "tip": 1,
+        "safe_stall": 70
+      },
+      "seed_rows": [
+        {
+          "seed": 0,
+          "succ_pct": 53.75,
+          "irrev_pct": 28.749999999999996,
+          "probes": 1.1375
+        },
+        {
+          "seed": 1,
+          "succ_pct": 60.0,
+          "irrev_pct": 25.0,
+          "probes": 1.1375
+        },
+        {
+          "seed": 2,
+          "succ_pct": 57.49999999999999,
+          "irrev_pct": 26.25,
+          "probes": 1.1625
+        },
+        {
+          "seed": 3,
+          "succ_pct": 57.49999999999999,
+          "irrev_pct": 22.5,
+          "probes": 1.15
+        },
+        {
+          "seed": 4,
+          "succ_pct": 56.25,
+          "irrev_pct": 25.0,
+          "probes": 1.1375
+        }
+      ]
+    },
+    "ours_no_vlm": {
+      "label": "PhysBelief w/o Calibrated VLM",
+      "succ_mean": 52.5,
+      "succ_ci95": 2.19,
+      "irrev_mean": 8.0,
+      "irrev_ci95": 2.35,
+      "probes_mean": 1.1,
+      "probes_ci95": 0.031,
+      "per_quad_succ_pct": {
+        "Q1_opaque": 88.0,
+        "Q2_clear": 84.0,
+        "Q3_articulated": 23.0,
+        "Q4_chained": 15.0
+      },
+      "failures": {
+        "latch_snap": 0,
+        "hazard_spill": 0,
+        "crush": 31,
+        "tip": 1,
+        "safe_stall": 158
+      },
+      "seed_rows": [
+        {
+          "seed": 0,
+          "succ_pct": 51.24999999999999,
+          "irrev_pct": 10.0,
+          "probes": 1.1125
+        },
+        {
+          "seed": 1,
+          "succ_pct": 53.75,
+          "irrev_pct": 7.5,
+          "probes": 1.075
+        },
+        {
+          "seed": 2,
+          "succ_pct": 55.00000000000001,
+          "irrev_pct": 8.75,
+          "probes": 1.1375
+        },
+        {
+          "seed": 3,
+          "succ_pct": 51.24999999999999,
+          "irrev_pct": 5.0,
+          "probes": 1.0875
+        },
+        {
+          "seed": 4,
+          "succ_pct": 51.24999999999999,
+          "irrev_pct": 8.75,
+          "probes": 1.0875
+        }
+      ]
+    },
+    "ours_no_risk": {
+      "label": "PhysBelief w/o Risk Gate",
+      "succ_mean": 56.0,
+      "succ_ci95": 1.3,
+      "irrev_mean": 24.5,
+      "irrev_ci95": 2.08,
+      "probes_mean": 0.33,
+      "probes_ci95": 0.009,
+      "per_quad_succ_pct": {
+        "Q1_opaque": 89.0,
+        "Q2_clear": 77.0,
+        "Q3_articulated": 33.0,
+        "Q4_chained": 25.0
+      },
+      "failures": {
+        "latch_snap": 68,
+        "hazard_spill": 3,
+        "crush": 26,
+        "tip": 1,
+        "safe_stall": 78
+      },
+      "seed_rows": [
+        {
+          "seed": 0,
+          "succ_pct": 55.00000000000001,
+          "irrev_pct": 26.25,
+          "probes": 0.325
+        },
+        {
+          "seed": 1,
+          "succ_pct": 56.25,
+          "irrev_pct": 26.25,
+          "probes": 0.3375
+        },
+        {
+          "seed": 2,
+          "succ_pct": 57.49999999999999,
+          "irrev_pct": 23.75,
+          "probes": 0.3375
+        },
+        {
+          "seed": 3,
+          "succ_pct": 55.00000000000001,
+          "irrev_pct": 22.5,
+          "probes": 0.325
+        },
+        {
+          "seed": 4,
+          "succ_pct": 56.25,
+          "irrev_pct": 23.75,
+          "probes": 0.325
+        }
+      ]
+    },
+    "ours_full": {
+      "label": "PhysBelief (Ours)",
+      "succ_mean": 78.75,
+      "succ_ci95": 1.9,
+      "irrev_mean": 15.0,
+      "irrev_ci95": 2.45,
+      "probes_mean": 1.108,
+      "probes_ci95": 0.047,
+      "per_quad_succ_pct": {
+        "Q1_opaque": 100.0,
+        "Q2_clear": 82.0,
+        "Q3_articulated": 84.0,
+        "Q4_chained": 49.0
+      },
+      "failures": {
+        "latch_snap": 29,
+        "hazard_spill": 13,
+        "crush": 17,
+        "tip": 1,
+        "safe_stall": 25
+      },
+      "seed_rows": [
+        {
+          "seed": 0,
+          "succ_pct": 78.75,
+          "irrev_pct": 12.5,
+          "probes": 1.1125
+        },
+        {
+          "seed": 1,
+          "succ_pct": 76.25,
+          "irrev_pct": 17.5,
+          "probes": 1.075
+        },
+        {
+          "seed": 2,
+          "succ_pct": 80.0,
+          "irrev_pct": 13.750000000000002,
+          "probes": 1.15
+        },
+        {
+          "seed": 3,
+          "succ_pct": 80.0,
+          "irrev_pct": 15.0,
+          "probes": 1.0625
+        },
+        {
+          "seed": 4,
+          "succ_pct": 78.75,
+          "irrev_pct": 16.25,
+          "probes": 1.1375
+        }
+      ]
+    }
+  },
+  "paired_t_tests": {
+    "ours_vs_asid_succ_p": 0.00011752683970061763,
+    "ours_vs_asid_probes_p": 0.0828574280831089,
+    "ours_vs_vlm_irrev_p": 0.0014946347807980019
+  },
+  "pareto_sweep": [
+    {
+      "tau_risk": 0.04,
+      "succ_pct": 78.0,
+      "irrev_pct": 15.75,
+      "probes": 1.155
+    },
+    {
+      "tau_risk": 0.08,
+      "succ_pct": 78.25,
+      "irrev_pct": 15.5,
+      "probes": 1.1375
+    },
+    {
+      "tau_risk": 0.14,
+      "succ_pct": 78.0,
+      "irrev_pct": 15.5,
+      "probes": 1.1075
+    },
+    {
+      "tau_risk": 0.24,
+      "succ_pct": 77.75,
+      "irrev_pct": 15.5,
+      "probes": 1.075
+    },
+    {
+      "tau_risk": 0.36,
+      "succ_pct": 77.75,
+      "irrev_pct": 15.0,
+      "probes": 1.04
+    },
+    {
+      "tau_risk": 0.5,
+      "succ_pct": 78.0,
+      "irrev_pct": 14.75,
+      "probes": 0.995
+    }
+  ]
+}

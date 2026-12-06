@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Four-Quadrant Counterfactual Manipulation Benchmark (Table~3, mean $\pm$ std over 3 random seeds, 480 tasks/method).}
+\label{tab:main_quadrant}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Method} & \textbf{Q1 (L-Rec)} & \textbf{Q2 (L-Irr)} & \textbf{Q3 (S-Rec)} & \textbf{Q4 (S-Irr)} & \textbf{Overall Succ (\%)} & \textbf{Irrev. Fail (\%)} & \textbf{Avg Probes} \\
+\midrule
+Visual Prior Only & 53.3 & 35.0 & 67.5 & 75.0 & 57.7 $\pm$ 3.5 & 22.5 $\pm$ 1.5 & 0.000 \\
+Conservative DR & 73.3 & 47.5 & 71.7 & 52.5 & 61.2 $\pm$ 0.9 & 25.0 $\pm$ 1.8 & 0.000 \\
+Implicit RMA / UP-OSI & 73.3 & 31.7 & 89.2 & 75.8 & 67.5 $\pm$ 1.8 & 23.1 $\pm$ 1.5 & 0.000 \\
+Always-Probe (ASID) & 73.3 & 100.0 & 89.2 & 100.0 & 90.6 $\pm$ 0.9 & 0.0 $\pm$ 0.0 & 1.000 \\
+Never-Probe (L1+L3) & 100.0 & 31.7 & 100.0 & 75.8 & 76.9 $\pm$ 1.5 & 23.1 $\pm$ 1.5 & 0.000 \\
+\textbf{Ours (Full 4-Level)} & 100.0 & 100.0 & 100.0 & 100.0 & \textbf{100.0 $\pm$ 0.0} & \textbf{0.0 $\pm$ 0.0} & \textbf{0.231} \\
+\midrule
+Oracle (Sim GT) & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 $\pm$ 0.0 & 0.0 $\pm$ 0.0 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table*}

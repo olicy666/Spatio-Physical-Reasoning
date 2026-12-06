@@ -1,0 +1,18 @@
+% Auto-generated from Stage S2 Paper-Scale Qwen2.5-VL-7B 4-bit NF4 QLoRA (Drive: s2/)
+\begin{table}[t]
+\centering
+\caption{Stage S2 Paper-Scale Visual-Prior Calibration \& 4-Class Anomaly Wakeup on 300 Strictly Unseen OOD Scenes (Held-Out Shapes, Espresso-Walnut / Nordic-Marble Countertops, and Held-Out Rotary Valve; Qwen2.5-VL-7B-Instruct 4-bit NF4 QLoRA $r=32$, 95.18M trainable params, 1,000 train scenes $\times$ 2 epochs).}
+\label{tab:s2_vlm_ood}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Model (300 Strictly Unseen OOD)} & \textbf{ECE $\downarrow$} & \textbf{Opaque Overconf. $\downarrow$} & \textbf{Clear Low-$\sigma$ $\uparrow$} & \textbf{$\sigma$ Ratio $\uparrow$} & \textbf{Ambig. F1 $\uparrow$} & \textbf{Safety $\Delta\phi$ F1 $\uparrow$} & \textbf{4-Cls Wakeup Acc / Macro-F1 $\uparrow$} \\
+\midrule
+Base Qwen2.5-VL-7B (Zero-Shot) & 0.209 & 100.0\% & 100.0\% & 1.01$\times$ & 0.000 & 0.000 & 50.0\% / 0.375 \\
+\textbf{Ours (S2 QLoRA $r=32$)} & \textbf{0.173} & \textbf{1.0\%} & \textbf{100.0\%} & \textbf{4.48$\times$} & \textbf{0.995} & \textbf{0.902} & \textbf{75.0\% / 0.743} \\
+\midrule
+\multicolumn{8}{l}{\textit{Per-Class OOD Wakeup Recall: child\_latch = 100.0\%, obstacle\_block = 100.0\%, heavy\_jam = 66.7\%, normal\_clear = 33.3\% (Unseen Rotary Knob = 75.0\%).}} \\
+\multicolumn{8}{l}{\textit{Zero-Shot Real Kitchen Photos: 2/2 tabletop opaque canisters calibrated ($\sigma$: 0.10 $\rightarrow$ 0.34, ambiguous: False $\rightarrow$ True).}} \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,232 @@
+{
+  "robot": "Franka Emika Panda (7-DoF OSC + Parallel Two-Finger Gripper, Zero Weld)",
+  "mujoco_version": "4.1.0",
+  "n_params": 1978651,
+  "n_head_params": 309275,
+  "train_minutes": 2.18,
+  "total_minutes": 2.26,
+  "temperature": 2.3003,
+  "counts": {
+    "train_seen": 16000,
+    "val_seen": 2000,
+    "test_ood_unseen": 2400,
+    "test_egl_depth": 480,
+    "total": 20880
+  },
+  "val_seen": {
+    "n": 2000,
+    "fwd_r2": 0.9542,
+    "lift_mass_mae_kg": 0.0188,
+    "lift_mass_r2": 0.9953,
+    "push_mu_r2": 0.5063,
+    "art_damp_mae": 0.0254,
+    "art_damp_r2": 0.9808,
+    "risk_auc": 0.9775,
+    "risk_ece": 0.0403,
+    "sigma_m_lift_kg": 0.0429,
+    "sigma_m_push_kg": 0.1426,
+    "sigma_push_lift_ratio": 3.32,
+    "per_family": {
+      "std_canister": {
+        "n": 250,
+        "fwd_r2": 0.9835,
+        "risk_auc": 0.989,
+        "lift_mass_mae": 0.0173,
+        "lift_mass_r2": 0.9962
+      },
+      "slender_bottle": {
+        "n": 250,
+        "fwd_r2": 0.9723,
+        "risk_auc": 0.9936,
+        "lift_mass_mae": 0.0245,
+        "lift_mass_r2": 0.9929
+      },
+      "rect_carton": {
+        "n": 250,
+        "fwd_r2": 0.9802,
+        "risk_auc": 0.9807,
+        "lift_mass_mae": 0.0196,
+        "lift_mass_r2": 0.9947
+      },
+      "wide_jar": {
+        "n": 250,
+        "fwd_r2": 0.9879,
+        "risk_auc": 0.9845,
+        "lift_mass_mae": 0.017,
+        "lift_mass_r2": 0.9954
+      },
+      "mug_with_handle": {
+        "n": 250,
+        "fwd_r2": 0.9878,
+        "risk_auc": 0.9705,
+        "lift_mass_mae": 0.0149,
+        "lift_mass_r2": 0.9973
+      },
+      "stepped_container": {
+        "n": 250,
+        "fwd_r2": 0.9688,
+        "risk_auc": 0.9808,
+        "lift_mass_mae": 0.019,
+        "lift_mass_r2": 0.9959
+      },
+      "sliding_drawer": {
+        "n": 250,
+        "fwd_r2": 0.9136,
+        "risk_auc": 0.8882,
+        "damp_mae": 0.0282,
+        "damp_r2": 0.9745
+      },
+      "hinged_door": {
+        "n": 250,
+        "fwd_r2": 0.9104,
+        "risk_auc": 0.861,
+        "damp_mae": 0.0226,
+        "damp_r2": 0.9868
+      }
+    }
+  },
+  "test_ood_unseen": {
+    "n": 2400,
+    "fwd_r2": 0.8476,
+    "lift_mass_mae_kg": 0.0198,
+    "lift_mass_r2": 0.9947,
+    "push_mu_r2": 0.3113,
+    "art_damp_mae": 0.1447,
+    "art_damp_r2": 0.6152,
+    "risk_auc": 0.9476,
+    "risk_ece": 0.0526,
+    "sigma_m_lift_kg": 0.0429,
+    "sigma_m_push_kg": 0.1433,
+    "sigma_push_lift_ratio": 3.34,
+    "per_family": {
+      "tapered_cup": {
+        "n": 600,
+        "fwd_r2": 0.938,
+        "risk_auc": 0.9724,
+        "lift_mass_mae": 0.0196,
+        "lift_mass_r2": 0.9938
+      },
+      "pitcher_spout": {
+        "n": 600,
+        "fwd_r2": 0.9763,
+        "risk_auc": 0.9813,
+        "lift_mass_mae": 0.0199,
+        "lift_mass_r2": 0.9946
+      },
+      "l_shaped_caddy": {
+        "n": 600,
+        "fwd_r2": 0.9489,
+        "risk_auc": 0.9294,
+        "lift_mass_mae": 0.0201,
+        "lift_mass_r2": 0.9956
+      },
+      "rotary_knob_valve": {
+        "n": 600,
+        "fwd_r2": 0.6941,
+        "risk_auc": 0.8435,
+        "damp_mae": 0.1447,
+        "damp_r2": 0.6152
+      }
+    }
+  },
+  "test_egl_depth": {
+    "n": 480,
+    "fwd_r2": 0.8718,
+    "lift_mass_mae_kg": 0.0221,
+    "lift_mass_r2": 0.9922,
+    "push_mu_r2": -0.057,
+    "art_damp_mae": 0.0586,
+    "art_damp_r2": 0.9009,
+    "risk_auc": 0.9336,
+    "risk_ece": 0.1271,
+    "sigma_m_lift_kg": 0.0429,
+    "sigma_m_push_kg": 0.1839,
+    "sigma_push_lift_ratio": 4.29,
+    "per_family": {
+      "std_canister": {
+        "n": 40,
+        "fwd_r2": 0.6999,
+        "risk_auc": 0.9396,
+        "lift_mass_mae": 0.0216,
+        "lift_mass_r2": 0.9857
+      },
+      "slender_bottle": {
+        "n": 40,
+        "fwd_r2": 0.9162,
+        "risk_auc": 0.974,
+        "lift_mass_mae": 0.0299,
+        "lift_mass_r2": 0.9875
+      },
+      "rect_carton": {
+        "n": 40,
+        "fwd_r2": 0.6881,
+        "risk_auc": 0.9174,
+        "lift_mass_mae": 0.017,
+        "lift_mass_r2": 0.9956
+      },
+      "wide_jar": {
+        "n": 40,
+        "fwd_r2": 0.8644,
+        "risk_auc": 0.9829,
+        "lift_mass_mae": 0.0268,
+        "lift_mass_r2": 0.9904
+      },
+      "mug_with_handle": {
+        "n": 40,
+        "fwd_r2": 0.9611,
+        "risk_auc": 1.0,
+        "lift_mass_mae": 0.0241,
+        "lift_mass_r2": 0.9922
+      },
+      "stepped_container": {
+        "n": 40,
+        "fwd_r2": 0.872,
+        "risk_auc": 0.9792,
+        "lift_mass_mae": 0.012,
+        "lift_mass_r2": 0.9981
+      },
+      "sliding_drawer": {
+        "n": 40,
+        "fwd_r2": 0.9201,
+        "risk_auc": 0.8505,
+        "damp_mae": 0.0232,
+        "damp_r2": 0.9834
+      },
+      "hinged_door": {
+        "n": 40,
+        "fwd_r2": 0.9041,
+        "risk_auc": 0.8039,
+        "damp_mae": 0.0312,
+        "damp_r2": 0.9752
+      },
+      "tapered_cup": {
+        "n": 40,
+        "fwd_r2": 0.9666,
+        "risk_auc": 0.8984,
+        "lift_mass_mae": 0.0252,
+        "lift_mass_r2": 0.9928
+      },
+      "pitcher_spout": {
+        "n": 40,
+        "fwd_r2": 0.8649,
+        "risk_auc": 0.9373,
+        "lift_mass_mae": 0.0176,
+        "lift_mass_r2": 0.9923
+      },
+      "l_shaped_caddy": {
+        "n": 40,
+        "fwd_r2": 0.8164,
+        "risk_auc": 0.9632,
+        "lift_mass_mae": 0.0256,
+        "lift_mass_r2": 0.9847
+      },
+      "rotary_knob_valve": {
+        "n": 40,
+        "fwd_r2": 0.8536,
+        "risk_auc": 0.8108,
+        "damp_mae": 0.1213,
+        "damp_r2": 0.7135
+      }
+    }
+  }
+}

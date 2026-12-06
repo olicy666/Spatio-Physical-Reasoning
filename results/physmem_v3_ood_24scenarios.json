@@ -1,0 +1,688 @@
+{
+  "overall": {
+    "reactive_no_memory": {
+      "scenarios": 24,
+      "episodes_per_scenario": 100,
+      "total_episodes": 2400,
+      "mean_success_rate": 0.2329,
+      "mean_irrev_fail_rate": 0.7671,
+      "mean_probes": 0.0
+    },
+    "always_probe": {
+      "scenarios": 24,
+      "episodes_per_scenario": 100,
+      "total_episodes": 2400,
+      "mean_success_rate": 1.0,
+      "mean_irrev_fail_rate": 0.0,
+      "mean_probes": 3.625
+    },
+    "physmem_v3": {
+      "scenarios": 24,
+      "episodes_per_scenario": 100,
+      "total_episodes": 2400,
+      "mean_success_rate": 0.9996,
+      "mean_irrev_fail_rate": 0.0004,
+      "mean_probes": 1.813
+    },
+    "physmem_v3_probe_reduction_vs_always_probe_pct": 50.0
+  },
+  "domain_summary": {
+    "Soft Produce": {
+      "scenarios": 4,
+      "reactive_success": 0.2975,
+      "physmem_v3_success": 1.0,
+      "physmem_v3_irrev_fail": 0.0,
+      "always_probe_mean": 2.0,
+      "physmem_v3_probes": 0.95,
+      "probe_reduction_pct": 52.5
+    },
+    "Mechanisms & Torque": {
+      "scenarios": 4,
+      "reactive_success": 0.13,
+      "physmem_v3_success": 1.0,
+      "physmem_v3_irrev_fail": 0.0,
+      "always_probe_mean": 1.5,
+      "physmem_v3_probes": 0.5,
+      "probe_reduction_pct": 66.7
+    },
+    "Warehouse (5-25 kg)": {
+      "scenarios": 4,
+      "reactive_success": 0.1325,
+      "physmem_v3_success": 0.9975,
+      "physmem_v3_irrev_fail": 0.0025,
+      "always_probe_mean": 9.75,
+      "physmem_v3_probes": 5.03,
+      "probe_reduction_pct": 48.5
+    },
+    "Thermal & Fluid Lab": {
+      "scenarios": 4,
+      "reactive_success": 0.3525,
+      "physmem_v3_success": 1.0,
+      "physmem_v3_irrev_fail": 0.0,
+      "always_probe_mean": 2.25,
+      "physmem_v3_probes": 0.75,
+      "probe_reduction_pct": 66.7
+    },
+    "Micro-Assembly (8 g)": {
+      "scenarios": 4,
+      "reactive_success": 0.3725,
+      "physmem_v3_success": 1.0,
+      "physmem_v3_irrev_fail": 0.0,
+      "always_probe_mean": 2.25,
+      "physmem_v3_probes": 1.5,
+      "probe_reduction_pct": 33.3
+    },
+    "Unnamed Neural Latent": {
+      "scenarios": 4,
+      "reactive_success": 0.1125,
+      "physmem_v3_success": 1.0,
+      "physmem_v3_irrev_fail": 0.0,
+      "always_probe_mean": 4.0,
+      "physmem_v3_probes": 2.15,
+      "probe_reduction_pct": 46.2
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "ood01_avocado_ripeness_sort",
+      "domain": "Soft Produce",
+      "physics": "stiffness (12 vs 95 N/m)",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.49,
+          "irrev_fail_rate": 0.51,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood02_pastry_box_stacking",
+      "domain": "Soft Produce",
+      "physics": "crush_limit_n + COMPOSE_LINK (K=3)",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.2,
+          "irrev_fail_rate": 0.8,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 3.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.8,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood03_overnight_peach_ripening",
+      "domain": "Soft Produce",
+      "physics": "stiffness + inflate_std decay",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.0,
+          "irrev_fail_rate": 1.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood04_inflated_vs_deflated_ball",
+      "domain": "Soft Produce",
+      "physics": "pressure->stiffness coupling",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.5,
+          "irrev_fail_rate": 0.5,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood05_jar_lid_unscrew_torque",
+      "domain": "Mechanisms & Torque",
+      "physics": "unscrew_torque + SHIFT_CHANNEL",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.52,
+          "irrev_fail_rate": 0.48,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood06_fridge_magnetic_childlock",
+      "domain": "Mechanisms & Torque",
+      "physics": "magnetic_breakaway + persistent lock",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.0,
+          "irrev_fail_rate": 1.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood07_hinged_hatch_vlm_hallucination",
+      "domain": "Mechanisms & Torque",
+      "physics": "hinge_torsion + VLM rollback",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.0,
+          "irrev_fail_rate": 1.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood08_backpack_zipper_load_coupling",
+      "domain": "Mechanisms & Torque",
+      "physics": "mass->strap_tension + snagged_zipper",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.0,
+          "irrev_fail_rate": 1.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood09_warehouse_totes_k12_sinkhorn",
+      "domain": "Warehouse (5-25 kg)",
+      "physics": "mass (2-18.5 kg) K=12 Sinkhorn",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.0,
+          "irrev_fail_rate": 1.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 12.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 6.36,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood10_pallet_rack_k24_sinkhorn",
+      "domain": "Warehouse (5-25 kg)",
+      "physics": "mass (3-22 kg) K=24 Sinkhorn",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.0,
+          "irrev_fail_rate": 1.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 24.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 11.74,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood11_eccentric_parcel_com_offset",
+      "domain": "Warehouse (5-25 kg)",
+      "physics": "signed com_x_m (0 vs +0.28 m)",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.53,
+          "irrev_fail_rate": 0.47,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood12_wheeled_cart_load_and_vlm_fault",
+      "domain": "Warehouse (5-25 kg)",
+      "physics": "mass->rolling_res + VLM rollback",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.0,
+          "irrev_fail_rate": 1.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 0.99,
+          "irrev_fail_rate": 0.01,
+          "mean_probes": 1.0,
+          "invariant_rate": 0.99
+        }
+      }
+    },
+    {
+      "scenario_id": "ood13_thermal_mug_burn_and_cooling",
+      "domain": "Thermal & Fluid Lab",
+      "physics": "temperature_c + cooling reset",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.43,
+          "irrev_fail_rate": 0.57,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 4.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood14_honey_vs_water_viscosity_pour",
+      "domain": "Thermal & Fluid Lab",
+      "physics": "viscosity_log (0.0 vs 3.8)",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.49,
+          "irrev_fail_rate": 0.51,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood15_reagent_vial_transfer_missed_swap",
+      "domain": "Thermal & Fluid Lab",
+      "physics": "TRANSFER volume_ml + missed swap",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.0,
+          "irrev_fail_rate": 1.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood16_wax_thermal_softening_negative_coupling",
+      "domain": "Thermal & Fluid Lab",
+      "physics": "temp->stiffness (-1.2 neg coupling)",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.49,
+          "irrev_fail_rate": 0.51,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood17_micro_pcb_8g_pin_fragility",
+      "domain": "Micro-Assembly (8 g)",
+      "physics": "pin_fragility_n (1.2 vs 8.0 N)",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.47,
+          "irrev_fail_rate": 0.53,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood18_magnetized_fastener_tray",
+      "domain": "Micro-Assembly (8 g)",
+      "physics": "magnetic_adhesion_n (0 vs 4.5 N)",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.51,
+          "irrev_fail_rate": 0.49,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood19_cordless_battery_charge_multisession",
+      "domain": "Micro-Assembly (8 g)",
+      "physics": "charge_pct (12% vs 98%) + decay",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.51,
+          "irrev_fail_rate": 0.49,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood20_precision_bearing_k3_ghost_detachment",
+      "domain": "Micro-Assembly (8 g)",
+      "physics": "K=3 stiffness + Ghost Slot",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.0,
+          "irrev_fail_rate": 1.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 3.0,
+          "invariant_rate": 0.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 3.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood21_neural_latent_8d_occluded_swap",
+      "domain": "Unnamed Neural Latent",
+      "physics": "8D GaussianDiag (0 named fields)",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.45,
+          "irrev_fail_rate": 0.55,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood22_neural_latent_16d_secret_tamper",
+      "domain": "Unnamed Neural Latent",
+      "physics": "16D GaussianDiag + secret tamper",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.0,
+          "irrev_fail_rate": 1.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood23_neural_latent_k10_sinkhorn_defect",
+      "domain": "Unnamed Neural Latent",
+      "physics": "8D GaussianDiag K=10 Sinkhorn",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.0,
+          "irrev_fail_rate": 1.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 10.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 5.61,
+          "invariant_rate": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "ood24_neural_latent_vlm_missed_swap_heal",
+      "domain": "Unnamed Neural Latent",
+      "physics": "8D GaussianDiag + missed swap heal",
+      "policies": {
+        "reactive_no_memory": {
+          "success_rate": 0.0,
+          "irrev_fail_rate": 1.0,
+          "mean_probes": 0.0,
+          "invariant_rate": 1.0
+        },
+        "always_probe": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 2.0,
+          "invariant_rate": 1.0
+        },
+        "physmem_v3": {
+          "success_rate": 1.0,
+          "irrev_fail_rate": 0.0,
+          "mean_probes": 1.0,
+          "invariant_rate": 1.0
+        }
+      }
+    }
+  ],
+  "elapsed_s": 7.19
+}

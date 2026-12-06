@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Ablation Study of Core Components across the Four-Quadrant Benchmark (mean over 3 seeds).}
+\label{tab:ablation}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Variant} & \textbf{Overall (\%)} & \textbf{Irrev. Fail (\%)} & \textbf{Avg Probes} & \textbf{Extra Time (s)} \\
+\midrule
+\textbf{Ours (Full 4-Level)} & 100.0 & 0.0 & 0.231 & 0.52 \\
+w/o VLM Calibration (Zero-Shot $\sigma_0$) & 97.9 & 2.1 & 0.135 & 0.35 \\
+w/o Event Propagation & 100.0 & 0.0 & 0.438 & 1.06 \\
+w/o Risk Head ($\sigma$-Only) & 100.0 & 0.0 & 0.454 & 0.86 \\
+w/o $\Delta\phi_{\text{event}}$ Wakeup & 90.6 & 0.0 & 0.231 & 0.53 \\
+\midrule
+\multicolumn{5}{l}{\textit{Cross-Appearance Mass MAE:} Agnostic $P_0$=0.038 kg vs. RGB-Coupled OOD=0.593 kg} \\
+\bottomrule
+\end{tabular}
+\end{table}

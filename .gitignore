@@ -1,0 +1,43 @@
+# Python & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Large model weights, datasets, renders, and logs
+checkpoints/
+data/
+outputs/
+renders/
+videos/
+hf_cache/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.mp4
+*.avi
+*.mov
+*.log
+
+# External MuJoCo Menagerie robot meshes (fetched via scripts/download_franka_assets.sh)
+assets/franka_emika_panda/
+
+# Local secrets & OS metadata
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/

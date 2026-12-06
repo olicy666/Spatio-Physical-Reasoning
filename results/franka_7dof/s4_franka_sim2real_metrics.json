@@ -1,0 +1,290 @@
+{
+  "domains": {
+    "D1_Soft_Cobot": {
+      "true_bias_n": 0.75,
+      "zero_shot": {
+        "mass_mae_kg": 0.1383,
+        "fwd_r2": 0.9399,
+        "risk_auc": 0.9407,
+        "succ_pct": 51.69
+      },
+      "sweep": {
+        "0": {
+          "mass_mae_kg": 0.1327,
+          "fwd_r2": 0.9417,
+          "risk_auc": 0.9165,
+          "succ_pct": 58.05,
+          "est_bias_n": 0.0
+        },
+        "2": {
+          "mass_mae_kg": 0.0602,
+          "fwd_r2": 0.9518,
+          "risk_auc": 0.925,
+          "succ_pct": 96.26,
+          "est_bias_n": 1.297
+        },
+        "4": {
+          "mass_mae_kg": 0.0596,
+          "fwd_r2": 0.9558,
+          "risk_auc": 0.9294,
+          "succ_pct": 94.76,
+          "est_bias_n": 1.297
+        },
+        "8": {
+          "mass_mae_kg": 0.0454,
+          "fwd_r2": 0.9604,
+          "risk_auc": 0.9354,
+          "succ_pct": 99.25,
+          "est_bias_n": 1.297
+        },
+        "16": {
+          "mass_mae_kg": 0.0385,
+          "fwd_r2": 0.9637,
+          "risk_auc": 0.9329,
+          "succ_pct": 99.25,
+          "est_bias_n": 1.297
+        },
+        "32": {
+          "mass_mae_kg": 0.0443,
+          "fwd_r2": 0.9614,
+          "risk_auc": 0.9359,
+          "succ_pct": 99.25,
+          "est_bias_n": 1.218
+        }
+      },
+      "ablations": {
+        "no_mad_16": {
+          "mass_mae_kg": 0.0425,
+          "fwd_r2": 0.952,
+          "risk_auc": 0.9353,
+          "succ_pct": 100.0
+        },
+        "no_risk_replay_16": {
+          "mass_mae_kg": 0.0427,
+          "fwd_r2": 0.963,
+          "risk_auc": 0.8251,
+          "succ_pct": 100.0
+        }
+      }
+    },
+    "D2_Stiff_Gripper": {
+      "true_bias_n": -1.15,
+      "zero_shot": {
+        "mass_mae_kg": 0.16,
+        "fwd_r2": 0.9368,
+        "risk_auc": 0.9397,
+        "succ_pct": 31.91
+      },
+      "sweep": {
+        "0": {
+          "mass_mae_kg": 0.1627,
+          "fwd_r2": 0.9197,
+          "risk_auc": 0.9344,
+          "succ_pct": 34.75,
+          "est_bias_n": 0.0
+        },
+        "2": {
+          "mass_mae_kg": 0.0737,
+          "fwd_r2": 0.9451,
+          "risk_auc": 0.9368,
+          "succ_pct": 86.52,
+          "est_bias_n": -1.607
+        },
+        "4": {
+          "mass_mae_kg": 0.0631,
+          "fwd_r2": 0.9393,
+          "risk_auc": 0.9379,
+          "succ_pct": 93.97,
+          "est_bias_n": -1.627
+        },
+        "8": {
+          "mass_mae_kg": 0.0722,
+          "fwd_r2": 0.9428,
+          "risk_auc": 0.9423,
+          "succ_pct": 88.65,
+          "est_bias_n": -1.627
+        },
+        "16": {
+          "mass_mae_kg": 0.0658,
+          "fwd_r2": 0.9405,
+          "risk_auc": 0.9419,
+          "succ_pct": 93.26,
+          "est_bias_n": -1.627
+        },
+        "32": {
+          "mass_mae_kg": 0.0499,
+          "fwd_r2": 0.9448,
+          "risk_auc": 0.9385,
+          "succ_pct": 96.45,
+          "est_bias_n": -1.627
+        }
+      },
+      "ablations": {
+        "no_mad_16": {
+          "mass_mae_kg": 0.0671,
+          "fwd_r2": 0.9404,
+          "risk_auc": 0.9406,
+          "succ_pct": 90.42
+        },
+        "no_risk_replay_16": {
+          "mass_mae_kg": 0.0622,
+          "fwd_r2": 0.9397,
+          "risk_auc": 0.9183,
+          "succ_pct": 94.32
+        }
+      }
+    },
+    "D3_Severe_OOD": {
+      "true_bias_n": 1.05,
+      "zero_shot": {
+        "mass_mae_kg": 0.1899,
+        "fwd_r2": 0.8162,
+        "risk_auc": 0.9539,
+        "succ_pct": 12.75
+      },
+      "sweep": {
+        "0": {
+          "mass_mae_kg": 0.176,
+          "fwd_r2": 0.8836,
+          "risk_auc": 0.9426,
+          "succ_pct": 23.86,
+          "est_bias_n": 0.0
+        },
+        "2": {
+          "mass_mae_kg": 0.0639,
+          "fwd_r2": 0.9081,
+          "risk_auc": 0.9525,
+          "succ_pct": 93.14,
+          "est_bias_n": 2.041
+        },
+        "4": {
+          "mass_mae_kg": 0.0601,
+          "fwd_r2": 0.9138,
+          "risk_auc": 0.9506,
+          "succ_pct": 96.41,
+          "est_bias_n": 2.355
+        },
+        "8": {
+          "mass_mae_kg": 0.0553,
+          "fwd_r2": 0.9129,
+          "risk_auc": 0.9528,
+          "succ_pct": 94.77,
+          "est_bias_n": 2.083
+        },
+        "16": {
+          "mass_mae_kg": 0.0536,
+          "fwd_r2": 0.9174,
+          "risk_auc": 0.9591,
+          "succ_pct": 95.43,
+          "est_bias_n": 2.083
+        },
+        "32": {
+          "mass_mae_kg": 0.0459,
+          "fwd_r2": 0.9155,
+          "risk_auc": 0.9558,
+          "succ_pct": 99.02,
+          "est_bias_n": 2.083
+        }
+      },
+      "ablations": {
+        "no_mad_16": {
+          "mass_mae_kg": 0.0479,
+          "fwd_r2": 0.9157,
+          "risk_auc": 0.9576,
+          "succ_pct": 99.67
+        },
+        "no_risk_replay_16": {
+          "mass_mae_kg": 0.0512,
+          "fwd_r2": 0.9161,
+          "risk_auc": 0.8896,
+          "succ_pct": 98.37
+        }
+      }
+    }
+  },
+  "scaling_summary": {
+    "zero_shot": {
+      "d1_mae": 0.1383,
+      "d2_mae": 0.16,
+      "d3_mae": 0.1899,
+      "mean_mae": 0.1627,
+      "mean_fwd_r2": 0.8976,
+      "mean_risk_auc": 0.9448,
+      "mean_succ_pct": 32.12
+    },
+    "0": {
+      "d1_mae": 0.1327,
+      "d2_mae": 0.1627,
+      "d3_mae": 0.176,
+      "mean_mae": 0.1571,
+      "mean_fwd_r2": 0.915,
+      "mean_risk_auc": 0.9312,
+      "mean_succ_pct": 38.89
+    },
+    "2": {
+      "d1_mae": 0.0602,
+      "d2_mae": 0.0737,
+      "d3_mae": 0.0639,
+      "mean_mae": 0.0659,
+      "mean_fwd_r2": 0.935,
+      "mean_risk_auc": 0.9381,
+      "mean_succ_pct": 91.97
+    },
+    "4": {
+      "d1_mae": 0.0596,
+      "d2_mae": 0.0631,
+      "d3_mae": 0.0601,
+      "mean_mae": 0.0609,
+      "mean_fwd_r2": 0.9363,
+      "mean_risk_auc": 0.9393,
+      "mean_succ_pct": 95.05
+    },
+    "8": {
+      "d1_mae": 0.0454,
+      "d2_mae": 0.0722,
+      "d3_mae": 0.0553,
+      "mean_mae": 0.0576,
+      "mean_fwd_r2": 0.9387,
+      "mean_risk_auc": 0.9435,
+      "mean_succ_pct": 94.22
+    },
+    "16": {
+      "d1_mae": 0.0385,
+      "d2_mae": 0.0658,
+      "d3_mae": 0.0536,
+      "mean_mae": 0.0526,
+      "mean_fwd_r2": 0.9405,
+      "mean_risk_auc": 0.9446,
+      "mean_succ_pct": 95.98
+    },
+    "32": {
+      "d1_mae": 0.0443,
+      "d2_mae": 0.0499,
+      "d3_mae": 0.0459,
+      "mean_mae": 0.0467,
+      "mean_fwd_r2": 0.9406,
+      "mean_risk_auc": 0.9434,
+      "mean_succ_pct": 98.24
+    },
+    "no_mad_16": {
+      "d1_mae": 0.0425,
+      "d2_mae": 0.0671,
+      "d3_mae": 0.0479,
+      "mean_mae": 0.0525,
+      "mean_fwd_r2": 0.936,
+      "mean_risk_auc": 0.9445,
+      "mean_succ_pct": 96.7
+    },
+    "no_risk_replay_16": {
+      "d1_mae": 0.0427,
+      "d2_mae": 0.0622,
+      "d3_mae": 0.0512,
+      "mean_mae": 0.052,
+      "mean_fwd_r2": 0.9396,
+      "mean_risk_auc": 0.8777,
+      "mean_succ_pct": 97.56
+    }
+  },
+  "ablations": {},
+  "total_minutes": 1.93
+}

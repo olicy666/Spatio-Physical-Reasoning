@@ -1,0 +1,108 @@
+{
+  "vlm_backbone": "Qwen3-VL-4B-Instruct (bf16 + LoRA r=32, alpha=64)",
+  "trainable_params": 66060288,
+  "total_params": 4503876096,
+  "train_scenes": 1000,
+  "ood_scenes": 300,
+  "train_minutes": 5.57,
+  "peak_vram_gb": 12.02,
+  "total_minutes": 12.24,
+  "base_ood": {
+    "n_ood": 300,
+    "json_valid_pct": 100.0,
+    "ece": 0.26,
+    "opaque_overconf_pct": 9.3,
+    "clear_low_sigma_pct": 48.6,
+    "clear_mass_mae_kg": 0.5211,
+    "mean_sigma_opaque_kg": 0.2819,
+    "mean_sigma_clear_kg": 0.1976,
+    "sigma_ratio": 1.43,
+    "ambiguity_f1": 0.807,
+    "fragile_f1": 0.605,
+    "near_liquid_f1": 0.447,
+    "stop_acc_pct": 16.7,
+    "stop_macro_f1": 0.091,
+    "stop_per_class_recall_pct": {
+      "clear_rail": 0.0,
+      "child_latch": 0.0,
+      "obstacle_block": 66.7,
+      "friction_jam": 0.0
+    },
+    "wakeup_confusion_matrix": [
+      [
+        0,
+        20,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        10,
+        20,
+        0
+      ],
+      [
+        0,
+        10,
+        20,
+        0
+      ]
+    ],
+    "eval_sec": 41.5
+  },
+  "lora_ood": {
+    "n_ood": 300,
+    "json_valid_pct": 100.0,
+    "ece": 0.06,
+    "opaque_overconf_pct": 0.0,
+    "clear_low_sigma_pct": 100.0,
+    "clear_mass_mae_kg": 0.0658,
+    "mean_sigma_opaque_kg": 0.36,
+    "mean_sigma_clear_kg": 0.06,
+    "sigma_ratio": 6.0,
+    "ambiguity_f1": 1.0,
+    "fragile_f1": 0.75,
+    "near_liquid_f1": 1.0,
+    "stop_acc_pct": 58.3,
+    "stop_macro_f1": 0.576,
+    "stop_per_class_recall_pct": {
+      "clear_rail": 66.7,
+      "child_latch": 66.7,
+      "obstacle_block": 66.7,
+      "friction_jam": 33.3
+    },
+    "wakeup_confusion_matrix": [
+      [
+        20,
+        0,
+        0,
+        10
+      ],
+      [
+        10,
+        20,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        20,
+        0
+      ],
+      [
+        10,
+        0,
+        10,
+        10
+      ]
+    ],
+    "eval_sec": 66.8
+  }
+}
