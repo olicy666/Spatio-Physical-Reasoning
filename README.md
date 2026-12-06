@@ -3,6 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-ee4c2c?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![MuJoCo](https://img.shields.io/badge/MuJoCo-3.2%2B%20%2F%204.x-0f766e)](https://mujoco.org/)
+[![HuggingFace Dataset](https://img.shields.io/badge/HuggingFace-Dataset%20%26%20Checkpoints-ffd21e?logo=huggingface&logoColor=000)](https://huggingface.co/datasets/ShowRison/Spatio-Physical-Reasoning)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1e3a5f.svg)](LICENSE)
 
 > **From Passive Observation to Active Physical Interaction**: An end-to-end simulation, modeling, and benchmarking codebase for open-world embodied manipulation under visually ambiguous, cross-appearance, and non-stationary hidden physics.
@@ -123,7 +124,24 @@ pip install -r requirements.txt
 pip install -e ".[vlm,video]"
 ```
 
-### 2. Fetch Official 7-DoF Franka Panda Assets (MuJoCo Menagerie)
+### 2. Download Datasets & Pretrained Checkpoints (HuggingFace)
+
+All 20,880 7-DoF Franka physical rollouts (`rollouts_s1/`), 1,300 counterfactual RGB calibration scenes (`vlm_calibration_s2/`), pretrained world-model & `Qwen3-VL-4B` LoRA checkpoints (`checkpoints/`), and demo rollout videos (`videos/`) are hosted on HuggingFace at [`ShowRison/Spatio-Physical-Reasoning`](https://huggingface.co/datasets/ShowRison/Spatio-Physical-Reasoning):
+
+```bash
+pip install -q huggingface_hub
+huggingface-cli download ShowRison/Spatio-Physical-Reasoning \
+  --repo-type dataset \
+  --include "rollouts_s1/*" "vlm_calibration_s2/*" "checkpoints/*" \
+  --local-dir ./hf_bundle
+
+mkdir -p data checkpoints
+cp hf_bundle/rollouts_s1/*.npz data/
+cp -r hf_bundle/vlm_calibration_s2 data/s2_franka_rgb_phys
+cp -r hf_bundle/checkpoints/* checkpoints/
+```
+
+### 3. Fetch Official 7-DoF Franka Panda Assets (MuJoCo Menagerie)
 
 The 7-DoF Franka suite uses the official Apache-2.0 `franka_emika_panda` MJCF model from [google-deepmind/mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie). Fetch it into `assets/franka_emika_panda/` with one command (or point `FRANKA_PANDA_DIR` to an existing local copy):
 
@@ -131,7 +149,7 @@ The 7-DoF Franka suite uses the official Apache-2.0 `franka_emika_panda` MJCF mo
 bash scripts/download_franka_assets.sh
 ```
 
-### 3. Run Unit Tests & CPU Memory Benchmarks
+### 4. Run Unit Tests & CPU Memory Benchmarks
 
 Verify the belief engine, Sinkhorn/exact association math, conflict veto logic, and MuJoCo XML scene builders locally (no GPU required):
 
@@ -146,7 +164,7 @@ PYTHONPATH=. python scripts/run_physmem_v3_ood_benchmark.py
 PYTHONPATH=. python scripts/run_franka_h2_physmem_benchmark.py --backend analytic
 ```
 
-### 4. Reproduce the 7-DoF Franka GPU Suite (`S1`–`S5` & `H2`)
+### 5. Reproduce the 7-DoF Franka GPU Suite (`S1`–`S5` & `H2`)
 
 All 7-DoF scripts default to saving data, checkpoints, and results relative to the repository root (override via `SPR_WORK_DIR=/path/to/workdir` and `QWEN3_VL_MODEL_ID=Qwen/Qwen3-VL-4B-Instruct`):
 
