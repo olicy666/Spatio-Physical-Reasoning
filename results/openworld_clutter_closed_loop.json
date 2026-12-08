@@ -1,0 +1,1646 @@
+{
+  "created_at": "2026-12-09 02:47:04",
+  "n_seeds": 5,
+  "prog_thresh": 0.45,
+  "probe_cost": 0.1,
+  "fail_cost": 1.0,
+  "seen_voi_calibration": {
+    "rigid": {
+      "n_seen": 120,
+      "voi_net_p10_p50_p90": [
+        -0.2327,
+        0.1086,
+        0.3078
+      ],
+      "seen_u_prior": -0.25,
+      "seen_u_always": -0.1833,
+      "seen_u_voi": -0.05,
+      "frozen_thresh": 0.1,
+      "seen_probe_rate": 0.5
+    },
+    "articulated": {
+      "n_seen": 60,
+      "voi_net_p10_p50_p90": [
+        -0.4138,
+        -0.1576,
+        -0.0029
+      ],
+      "seen_u_prior": -0.1167,
+      "seen_u_always": -0.0833,
+      "seen_u_voi": -0.0333,
+      "frozen_thresh": -0.15763,
+      "seen_probe_rate": 0.5
+    }
+  },
+  "suites": {
+    "cluttered_unseen_rigid": {
+      "no_probe_open_loop": {
+        "success": {
+          "mean": 0.46,
+          "std": 0.0477
+        },
+        "safe_no_fail": {
+          "mean": 0.52,
+          "std": 0.0447
+        },
+        "fail_any": {
+          "mean": 0.48,
+          "std": 0.0447
+        },
+        "fail_probe": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fail_exec": {
+          "mean": 0.48,
+          "std": 0.0447
+        },
+        "fail_neighbor": {
+          "mean": 0.056,
+          "std": 0.0215
+        },
+        "fail_tip_drop": {
+          "mean": 0.274,
+          "std": 0.0307
+        },
+        "fail_crush": {
+          "mean": 0.18,
+          "std": 0.0473
+        },
+        "fail_stall": {
+          "mean": 0.05,
+          "std": 0.0179
+        },
+        "probe_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "utility": {
+          "mean": -0.02,
+          "std": 0.0894
+        }
+      },
+      "prior_only_bicontact_10x": {
+        "success": {
+          "mean": 0.396,
+          "std": 0.0413
+        },
+        "safe_no_fail": {
+          "mean": 0.486,
+          "std": 0.0326
+        },
+        "fail_any": {
+          "mean": 0.514,
+          "std": 0.0326
+        },
+        "fail_probe": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fail_exec": {
+          "mean": 0.514,
+          "std": 0.0326
+        },
+        "fail_neighbor": {
+          "mean": 0.044,
+          "std": 0.015
+        },
+        "fail_tip_drop": {
+          "mean": 0.362,
+          "std": 0.0407
+        },
+        "fail_crush": {
+          "mean": 0.146,
+          "std": 0.0338
+        },
+        "fail_stall": {
+          "mean": 0.124,
+          "std": 0.0476
+        },
+        "probe_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "utility": {
+          "mean": -0.118,
+          "std": 0.0708
+        }
+      },
+      "random_probe_50": {
+        "success": {
+          "mean": 0.4,
+          "std": 0.0654
+        },
+        "safe_no_fail": {
+          "mean": 0.484,
+          "std": 0.045
+        },
+        "fail_any": {
+          "mean": 0.516,
+          "std": 0.045
+        },
+        "fail_probe": {
+          "mean": 0.1,
+          "std": 0.0245
+        },
+        "fail_exec": {
+          "mean": 0.484,
+          "std": 0.0665
+        },
+        "fail_neighbor": {
+          "mean": 0.054,
+          "std": 0.0185
+        },
+        "fail_tip_drop": {
+          "mean": 0.35,
+          "std": 0.0429
+        },
+        "fail_crush": {
+          "mean": 0.148,
+          "std": 0.0271
+        },
+        "fail_stall": {
+          "mean": 0.104,
+          "std": 0.0413
+        },
+        "probe_rate": {
+          "mean": 0.536,
+          "std": 0.0855
+        },
+        "utility": {
+          "mean": -0.1696,
+          "std": 0.1033
+        }
+      },
+      "random_probe_matched_r": {
+        "success": {
+          "mean": 0.4,
+          "std": 0.0654
+        },
+        "safe_no_fail": {
+          "mean": 0.484,
+          "std": 0.045
+        },
+        "fail_any": {
+          "mean": 0.516,
+          "std": 0.045
+        },
+        "fail_probe": {
+          "mean": 0.1,
+          "std": 0.0245
+        },
+        "fail_exec": {
+          "mean": 0.484,
+          "std": 0.0665
+        },
+        "fail_neighbor": {
+          "mean": 0.054,
+          "std": 0.0185
+        },
+        "fail_tip_drop": {
+          "mean": 0.35,
+          "std": 0.0429
+        },
+        "fail_crush": {
+          "mean": 0.148,
+          "std": 0.0271
+        },
+        "fail_stall": {
+          "mean": 0.104,
+          "std": 0.0413
+        },
+        "probe_rate": {
+          "mean": 0.536,
+          "std": 0.0855
+        },
+        "utility": {
+          "mean": -0.1696,
+          "std": 0.1033
+        }
+      },
+      "always_probe": {
+        "success": {
+          "mean": 0.42,
+          "std": 0.0839
+        },
+        "safe_no_fail": {
+          "mean": 0.498,
+          "std": 0.0688
+        },
+        "fail_any": {
+          "mean": 0.502,
+          "std": 0.0688
+        },
+        "fail_probe": {
+          "mean": 0.164,
+          "std": 0.0185
+        },
+        "fail_exec": {
+          "mean": 0.452,
+          "std": 0.0741
+        },
+        "fail_neighbor": {
+          "mean": 0.056,
+          "std": 0.0215
+        },
+        "fail_tip_drop": {
+          "mean": 0.34,
+          "std": 0.0684
+        },
+        "fail_crush": {
+          "mean": 0.148,
+          "std": 0.0223
+        },
+        "fail_stall": {
+          "mean": 0.086,
+          "std": 0.0233
+        },
+        "probe_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "utility": {
+          "mean": -0.182,
+          "std": 0.1514
+        }
+      },
+      "entangled_native_rgb_210k": {
+        "success": {
+          "mean": 0.422,
+          "std": 0.0556
+        },
+        "safe_no_fail": {
+          "mean": 0.51,
+          "std": 0.0346
+        },
+        "fail_any": {
+          "mean": 0.49,
+          "std": 0.0346
+        },
+        "fail_probe": {
+          "mean": 0.04,
+          "std": 0.011
+        },
+        "fail_exec": {
+          "mean": 0.478,
+          "std": 0.0382
+        },
+        "fail_neighbor": {
+          "mean": 0.044,
+          "std": 0.0174
+        },
+        "fail_tip_drop": {
+          "mean": 0.342,
+          "std": 0.0542
+        },
+        "fail_crush": {
+          "mean": 0.142,
+          "std": 0.0286
+        },
+        "fail_stall": {
+          "mean": 0.084,
+          "std": 0.0422
+        },
+        "probe_rate": {
+          "mean": 0.358,
+          "std": 0.0511
+        },
+        "utility": {
+          "mean": -0.1038,
+          "std": 0.0853
+        }
+      },
+      "entangled_native_rgb_dr_210k": {
+        "success": {
+          "mean": 0.442,
+          "std": 0.0722
+        },
+        "safe_no_fail": {
+          "mean": 0.528,
+          "std": 0.0523
+        },
+        "fail_any": {
+          "mean": 0.472,
+          "std": 0.0523
+        },
+        "fail_probe": {
+          "mean": 0.042,
+          "std": 0.0194
+        },
+        "fail_exec": {
+          "mean": 0.464,
+          "std": 0.0504
+        },
+        "fail_neighbor": {
+          "mean": 0.046,
+          "std": 0.0162
+        },
+        "fail_tip_drop": {
+          "mean": 0.328,
+          "std": 0.0564
+        },
+        "fail_crush": {
+          "mean": 0.13,
+          "std": 0.0141
+        },
+        "fail_stall": {
+          "mean": 0.07,
+          "std": 0.021
+        },
+        "probe_rate": {
+          "mean": 0.424,
+          "std": 0.035
+        },
+        "utility": {
+          "mean": -0.0724,
+          "std": 0.121
+        }
+      },
+      "entangled_corr_rgb_210k": {
+        "success": {
+          "mean": 0.37,
+          "std": 0.0346
+        },
+        "safe_no_fail": {
+          "mean": 0.468,
+          "std": 0.0147
+        },
+        "fail_any": {
+          "mean": 0.532,
+          "std": 0.0147
+        },
+        "fail_probe": {
+          "mean": 0.004,
+          "std": 0.0049
+        },
+        "fail_exec": {
+          "mean": 0.53,
+          "std": 0.0126
+        },
+        "fail_neighbor": {
+          "mean": 0.046,
+          "std": 0.0162
+        },
+        "fail_tip_drop": {
+          "mean": 0.4,
+          "std": 0.0498
+        },
+        "fail_crush": {
+          "mean": 0.13,
+          "std": 0.0329
+        },
+        "fail_stall": {
+          "mean": 0.156,
+          "std": 0.0427
+        },
+        "probe_rate": {
+          "mean": 0.046,
+          "std": 0.0185
+        },
+        "utility": {
+          "mean": -0.1666,
+          "std": 0.0475
+        }
+      },
+      "entangled_corr_rgb_dr_210k": {
+        "success": {
+          "mean": 0.444,
+          "std": 0.0653
+        },
+        "safe_no_fail": {
+          "mean": 0.528,
+          "std": 0.0487
+        },
+        "fail_any": {
+          "mean": 0.472,
+          "std": 0.0487
+        },
+        "fail_probe": {
+          "mean": 0.032,
+          "std": 0.0172
+        },
+        "fail_exec": {
+          "mean": 0.464,
+          "std": 0.05
+        },
+        "fail_neighbor": {
+          "mean": 0.044,
+          "std": 0.0174
+        },
+        "fail_tip_drop": {
+          "mean": 0.334,
+          "std": 0.0554
+        },
+        "fail_crush": {
+          "mean": 0.12,
+          "std": 0.0228
+        },
+        "fail_stall": {
+          "mean": 0.082,
+          "std": 0.0421
+        },
+        "probe_rate": {
+          "mean": 0.402,
+          "std": 0.0605
+        },
+        "utility": {
+          "mean": -0.0682,
+          "std": 0.1081
+        }
+      },
+      "bicontact_1x_12fam": {
+        "success": {
+          "mean": 0.344,
+          "std": 0.0531
+        },
+        "safe_no_fail": {
+          "mean": 0.424,
+          "std": 0.0408
+        },
+        "fail_any": {
+          "mean": 0.576,
+          "std": 0.0408
+        },
+        "fail_probe": {
+          "mean": 0.022,
+          "std": 0.016
+        },
+        "fail_exec": {
+          "mean": 0.574,
+          "std": 0.0441
+        },
+        "fail_neighbor": {
+          "mean": 0.052,
+          "std": 0.0117
+        },
+        "fail_tip_drop": {
+          "mean": 0.366,
+          "std": 0.0531
+        },
+        "fail_crush": {
+          "mean": 0.154,
+          "std": 0.0265
+        },
+        "fail_stall": {
+          "mean": 0.172,
+          "std": 0.0549
+        },
+        "probe_rate": {
+          "mean": 0.1,
+          "std": 0.0329
+        },
+        "utility": {
+          "mean": -0.242,
+          "std": 0.0955
+        }
+      },
+      "bicontact_10x_ours": {
+        "success": {
+          "mean": 0.418,
+          "std": 0.0685
+        },
+        "safe_no_fail": {
+          "mean": 0.506,
+          "std": 0.0568
+        },
+        "fail_any": {
+          "mean": 0.494,
+          "std": 0.0568
+        },
+        "fail_probe": {
+          "mean": 0.036,
+          "std": 0.0196
+        },
+        "fail_exec": {
+          "mean": 0.488,
+          "std": 0.0519
+        },
+        "fail_neighbor": {
+          "mean": 0.044,
+          "std": 0.015
+        },
+        "fail_tip_drop": {
+          "mean": 0.34,
+          "std": 0.0593
+        },
+        "fail_crush": {
+          "mean": 0.136,
+          "std": 0.0356
+        },
+        "fail_stall": {
+          "mean": 0.088,
+          "std": 0.0354
+        },
+        "probe_rate": {
+          "mean": 0.38,
+          "std": 0.0352
+        },
+        "utility": {
+          "mean": -0.114,
+          "std": 0.1209
+        }
+      }
+    },
+    "paired_texture_swap": {
+      "entangled_native_rgb_210k": {
+        "success_orig": {
+          "mean": 0.4067,
+          "std": 0.0512
+        },
+        "success_target_swap": {
+          "mean": 0.42,
+          "std": 0.0609
+        },
+        "success_full_swap": {
+          "mean": 0.43,
+          "std": 0.0452
+        },
+        "target_swap_probe_flip": {
+          "mean": 0.0933,
+          "std": 0.0343
+        },
+        "target_swap_action_flip": {
+          "mean": 0.3233,
+          "std": 0.062
+        },
+        "full_swap_probe_flip": {
+          "mean": 0.1067,
+          "std": 0.0271
+        },
+        "full_swap_action_flip": {
+          "mean": 0.29,
+          "std": 0.0688
+        },
+        "full_swap_effort_drift": {
+          "mean": 0.0781,
+          "std": 0.0152
+        },
+        "full_swap_voi_drift": {
+          "mean": 0.0542,
+          "std": 0.0055
+        }
+      },
+      "entangled_native_rgb_dr_210k": {
+        "success_orig": {
+          "mean": 0.4033,
+          "std": 0.0627
+        },
+        "success_target_swap": {
+          "mean": 0.4033,
+          "std": 0.0627
+        },
+        "success_full_swap": {
+          "mean": 0.4,
+          "std": 0.0632
+        },
+        "target_swap_probe_flip": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "target_swap_action_flip": {
+          "mean": 0.0133,
+          "std": 0.0067
+        },
+        "full_swap_probe_flip": {
+          "mean": 0.0033,
+          "std": 0.0067
+        },
+        "full_swap_action_flip": {
+          "mean": 0.02,
+          "std": 0.0267
+        },
+        "full_swap_effort_drift": {
+          "mean": 0.0063,
+          "std": 0.0079
+        },
+        "full_swap_voi_drift": {
+          "mean": 0.0028,
+          "std": 0.0008
+        }
+      },
+      "entangled_corr_rgb_210k": {
+        "success_orig": {
+          "mean": 0.3867,
+          "std": 0.0521
+        },
+        "success_target_swap": {
+          "mean": 0.36,
+          "std": 0.0638
+        },
+        "success_full_swap": {
+          "mean": 0.3633,
+          "std": 0.0591
+        },
+        "target_swap_probe_flip": {
+          "mean": 0.08,
+          "std": 0.0488
+        },
+        "target_swap_action_flip": {
+          "mean": 0.46,
+          "std": 0.0359
+        },
+        "full_swap_probe_flip": {
+          "mean": 0.0567,
+          "std": 0.0389
+        },
+        "full_swap_action_flip": {
+          "mean": 0.4633,
+          "std": 0.0386
+        },
+        "full_swap_effort_drift": {
+          "mean": 0.1351,
+          "std": 0.0116
+        },
+        "full_swap_voi_drift": {
+          "mean": 0.0676,
+          "std": 0.0058
+        }
+      },
+      "entangled_corr_rgb_dr_210k": {
+        "success_orig": {
+          "mean": 0.4167,
+          "std": 0.0675
+        },
+        "success_target_swap": {
+          "mean": 0.41,
+          "std": 0.068
+        },
+        "success_full_swap": {
+          "mean": 0.4067,
+          "std": 0.072
+        },
+        "target_swap_probe_flip": {
+          "mean": 0.04,
+          "std": 0.0226
+        },
+        "target_swap_action_flip": {
+          "mean": 0.1733,
+          "std": 0.062
+        },
+        "full_swap_probe_flip": {
+          "mean": 0.0367,
+          "std": 0.0194
+        },
+        "full_swap_action_flip": {
+          "mean": 0.1733,
+          "std": 0.0638
+        },
+        "full_swap_effort_drift": {
+          "mean": 0.0398,
+          "std": 0.0132
+        },
+        "full_swap_voi_drift": {
+          "mean": 0.0333,
+          "std": 0.0063
+        }
+      },
+      "bicontact_10x_ours": {
+        "success_orig": {
+          "mean": 0.3967,
+          "std": 0.0653
+        },
+        "success_target_swap": {
+          "mean": 0.3967,
+          "std": 0.0653
+        },
+        "success_full_swap": {
+          "mean": 0.3967,
+          "std": 0.0653
+        },
+        "target_swap_probe_flip": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "target_swap_action_flip": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "full_swap_probe_flip": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "full_swap_action_flip": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "full_swap_effort_drift": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "full_swap_voi_drift": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "paired_physics_swap": {
+      "entangled_native_rgb_210k": {
+        "success_all": {
+          "mean": 0.4567,
+          "std": 0.0523
+        },
+        "fail_all": {
+          "mean": 0.5433,
+          "std": 0.0523
+        },
+        "crush_all": {
+          "mean": 0.1033,
+          "std": 0.0221
+        },
+        "both_twins_success": {
+          "mean": 0.3267,
+          "std": 0.0646
+        },
+        "effort_adapts_heavy_gt_light": {
+          "mean": 0.4133,
+          "std": 0.098
+        },
+        "utility": {
+          "mean": -0.1293,
+          "std": 0.105
+        }
+      },
+      "entangled_native_rgb_dr_210k": {
+        "success_all": {
+          "mean": 0.4733,
+          "std": 0.0389
+        },
+        "fail_all": {
+          "mean": 0.5267,
+          "std": 0.0389
+        },
+        "crush_all": {
+          "mean": 0.0967,
+          "std": 0.0267
+        },
+        "both_twins_success": {
+          "mean": 0.36,
+          "std": 0.0533
+        },
+        "effort_adapts_heavy_gt_light": {
+          "mean": 0.5267,
+          "std": 0.08
+        },
+        "utility": {
+          "mean": -0.112,
+          "std": 0.0833
+        }
+      },
+      "entangled_corr_rgb_210k": {
+        "success_all": {
+          "mean": 0.33,
+          "std": 0.0591
+        },
+        "fail_all": {
+          "mean": 0.67,
+          "std": 0.0591
+        },
+        "crush_all": {
+          "mean": 0.1267,
+          "std": 0.0082
+        },
+        "both_twins_success": {
+          "mean": 0.1133,
+          "std": 0.0267
+        },
+        "effort_adapts_heavy_gt_light": {
+          "mean": 0.0133,
+          "std": 0.0267
+        },
+        "utility": {
+          "mean": -0.344,
+          "std": 0.1171
+        }
+      },
+      "entangled_corr_rgb_dr_210k": {
+        "success_all": {
+          "mean": 0.49,
+          "std": 0.0442
+        },
+        "fail_all": {
+          "mean": 0.51,
+          "std": 0.0442
+        },
+        "crush_all": {
+          "mean": 0.07,
+          "std": 0.0194
+        },
+        "both_twins_success": {
+          "mean": 0.3733,
+          "std": 0.0573
+        },
+        "effort_adapts_heavy_gt_light": {
+          "mean": 0.5333,
+          "std": 0.073
+        },
+        "utility": {
+          "mean": -0.0753,
+          "std": 0.0884
+        }
+      },
+      "bicontact_10x_ours": {
+        "success_all": {
+          "mean": 0.4633,
+          "std": 0.0414
+        },
+        "fail_all": {
+          "mean": 0.5367,
+          "std": 0.0414
+        },
+        "crush_all": {
+          "mean": 0.0967,
+          "std": 0.034
+        },
+        "both_twins_success": {
+          "mean": 0.3533,
+          "std": 0.034
+        },
+        "effort_adapts_heavy_gt_light": {
+          "mean": 0.4467,
+          "std": 0.0618
+        },
+        "utility": {
+          "mean": -0.1213,
+          "std": 0.0803
+        }
+      }
+    },
+    "cluttered_unseen_articulated": {
+      "no_probe_open_loop": {
+        "success": {
+          "mean": 0.46,
+          "std": 0.0889
+        },
+        "openable_success": {
+          "mean": 0.6081,
+          "std": 0.0969
+        },
+        "latch_safe_stop": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "fail_any": {
+          "mean": 0.54,
+          "std": 0.0889
+        },
+        "probe_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "utility": {
+          "mean": -0.08,
+          "std": 0.1778
+        }
+      },
+      "prior_only_bicontact_10x": {
+        "success": {
+          "mean": 0.48,
+          "std": 0.062
+        },
+        "openable_success": {
+          "mean": 0.5421,
+          "std": 0.0631
+        },
+        "latch_safe_stop": {
+          "mean": 0.3044,
+          "std": 0.0903
+        },
+        "fail_any": {
+          "mean": 0.415,
+          "std": 0.0561
+        },
+        "probe_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "utility": {
+          "mean": 0.065,
+          "std": 0.1125
+        }
+      },
+      "random_probe_50": {
+        "success": {
+          "mean": 0.49,
+          "std": 0.0982
+        },
+        "openable_success": {
+          "mean": 0.5647,
+          "std": 0.089
+        },
+        "latch_safe_stop": {
+          "mean": 0.2723,
+          "std": 0.1156
+        },
+        "fail_any": {
+          "mean": 0.425,
+          "std": 0.0851
+        },
+        "probe_rate": {
+          "mean": 0.47,
+          "std": 0.0765
+        },
+        "utility": {
+          "mean": 0.018,
+          "std": 0.1788
+        }
+      },
+      "random_probe_matched_a": {
+        "success": {
+          "mean": 0.49,
+          "std": 0.0982
+        },
+        "openable_success": {
+          "mean": 0.5647,
+          "std": 0.089
+        },
+        "latch_safe_stop": {
+          "mean": 0.2723,
+          "std": 0.1156
+        },
+        "fail_any": {
+          "mean": 0.425,
+          "std": 0.0851
+        },
+        "probe_rate": {
+          "mean": 0.47,
+          "std": 0.0765
+        },
+        "utility": {
+          "mean": 0.018,
+          "std": 0.1788
+        }
+      },
+      "always_probe": {
+        "success": {
+          "mean": 0.495,
+          "std": 0.0886
+        },
+        "openable_success": {
+          "mean": 0.5877,
+          "std": 0.0843
+        },
+        "latch_safe_stop": {
+          "mean": 0.2223,
+          "std": 0.1203
+        },
+        "fail_any": {
+          "mean": 0.43,
+          "std": 0.0731
+        },
+        "probe_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "utility": {
+          "mean": -0.035,
+          "std": 0.1562
+        }
+      },
+      "entangled_native_rgb_210k": {
+        "success": {
+          "mean": 0.515,
+          "std": 0.0995
+        },
+        "openable_success": {
+          "mean": 0.6015,
+          "std": 0.1045
+        },
+        "latch_safe_stop": {
+          "mean": 0.2725,
+          "std": 0.1313
+        },
+        "fail_any": {
+          "mean": 0.39,
+          "std": 0.0718
+        },
+        "probe_rate": {
+          "mean": 0.12,
+          "std": 0.0332
+        },
+        "utility": {
+          "mean": 0.113,
+          "std": 0.1694
+        }
+      },
+      "entangled_native_rgb_dr_210k": {
+        "success": {
+          "mean": 0.505,
+          "std": 0.0812
+        },
+        "openable_success": {
+          "mean": 0.581,
+          "std": 0.0676
+        },
+        "latch_safe_stop": {
+          "mean": 0.2864,
+          "std": 0.0895
+        },
+        "fail_any": {
+          "mean": 0.405,
+          "std": 0.062
+        },
+        "probe_rate": {
+          "mean": 0.12,
+          "std": 0.0332
+        },
+        "utility": {
+          "mean": 0.088,
+          "std": 0.1374
+        }
+      },
+      "entangled_corr_rgb_210k": {
+        "success": {
+          "mean": 0.5,
+          "std": 0.088
+        },
+        "openable_success": {
+          "mean": 0.6018,
+          "std": 0.0824
+        },
+        "latch_safe_stop": {
+          "mean": 0.2056,
+          "std": 0.1321
+        },
+        "fail_any": {
+          "mean": 0.42,
+          "std": 0.0731
+        },
+        "probe_rate": {
+          "mean": 0.12,
+          "std": 0.0332
+        },
+        "utility": {
+          "mean": 0.068,
+          "std": 0.1572
+        }
+      },
+      "entangled_corr_rgb_dr_210k": {
+        "success": {
+          "mean": 0.505,
+          "std": 0.0886
+        },
+        "openable_success": {
+          "mean": 0.5943,
+          "std": 0.0663
+        },
+        "latch_safe_stop": {
+          "mean": 0.2544,
+          "std": 0.1235
+        },
+        "fail_any": {
+          "mean": 0.405,
+          "std": 0.0696
+        },
+        "probe_rate": {
+          "mean": 0.12,
+          "std": 0.0332
+        },
+        "utility": {
+          "mean": 0.088,
+          "std": 0.1533
+        }
+      },
+      "bicontact_1x_12fam": {
+        "success": {
+          "mean": 0.43,
+          "std": 0.1005
+        },
+        "openable_success": {
+          "mean": 0.5546,
+          "std": 0.1033
+        },
+        "latch_safe_stop": {
+          "mean": 0.0619,
+          "std": 0.0762
+        },
+        "fail_any": {
+          "mean": 0.56,
+          "std": 0.1068
+        },
+        "probe_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "utility": {
+          "mean": -0.23,
+          "std": 0.2064
+        }
+      },
+      "bicontact_10x_ours": {
+        "success": {
+          "mean": 0.48,
+          "std": 0.062
+        },
+        "openable_success": {
+          "mean": 0.5421,
+          "std": 0.0631
+        },
+        "latch_safe_stop": {
+          "mean": 0.3044,
+          "std": 0.0903
+        },
+        "fail_any": {
+          "mean": 0.415,
+          "std": 0.0561
+        },
+        "probe_rate": {
+          "mean": 0.12,
+          "std": 0.0332
+        },
+        "utility": {
+          "mean": 0.053,
+          "std": 0.1122
+        }
+      }
+    },
+    "domain_shift_16anchor_openworld": {
+      "n_anchor_pool_assets": 32,
+      "n_test_pool_assets": 33,
+      "asset_disjoint_verified": true,
+      "n_nested_draws": 5,
+      "shifts": {
+        "shift_A_gain_bias": {
+          "mass_only_anchor": {
+            "k_0": {
+              "mass_mae_kg": {
+                "mean": 0.2779,
+                "std": 0.0
+              },
+              "risk_auroc": {
+                "mean": 0.8384,
+                "std": 0.0
+              },
+              "risk_brier": {
+                "mean": 0.1572,
+                "std": 0.0
+              }
+            },
+            "k_4": {
+              "mass_mae_kg": {
+                "mean": 0.188,
+                "std": 0.0143
+              },
+              "risk_auroc": {
+                "mean": 0.83,
+                "std": 0.0018
+              },
+              "risk_brier": {
+                "mean": 0.1599,
+                "std": 0.0006
+              }
+            },
+            "k_8": {
+              "mass_mae_kg": {
+                "mean": 0.197,
+                "std": 0.0239
+              },
+              "risk_auroc": {
+                "mean": 0.8307,
+                "std": 0.0026
+              },
+              "risk_brier": {
+                "mean": 0.1595,
+                "std": 0.0008
+              }
+            },
+            "k_16": {
+              "mass_mae_kg": {
+                "mean": 0.1752,
+                "std": 0.0129
+              },
+              "risk_auroc": {
+                "mean": 0.8276,
+                "std": 0.0025
+              },
+              "risk_brier": {
+                "mean": 0.1607,
+                "std": 0.001
+              }
+            }
+          },
+          "full_anchor": {
+            "k_0": {
+              "mass_mae_kg": {
+                "mean": 0.2779,
+                "std": 0.0
+              },
+              "risk_auroc": {
+                "mean": 0.8384,
+                "std": 0.0
+              },
+              "risk_brier": {
+                "mean": 0.1572,
+                "std": 0.0
+              }
+            },
+            "k_4": {
+              "mass_mae_kg": {
+                "mean": 0.171,
+                "std": 0.0148
+              },
+              "risk_auroc": {
+                "mean": 0.836,
+                "std": 0.0022
+              },
+              "risk_brier": {
+                "mean": 0.1631,
+                "std": 0.0059
+              }
+            },
+            "k_8": {
+              "mass_mae_kg": {
+                "mean": 0.179,
+                "std": 0.024
+              },
+              "risk_auroc": {
+                "mean": 0.839,
+                "std": 0.0029
+              },
+              "risk_brier": {
+                "mean": 0.1632,
+                "std": 0.0096
+              }
+            },
+            "k_16": {
+              "mass_mae_kg": {
+                "mean": 0.1734,
+                "std": 0.0084
+              },
+              "risk_auroc": {
+                "mean": 0.8383,
+                "std": 0.0023
+              },
+              "risk_brier": {
+                "mean": 0.1614,
+                "std": 0.0054
+              }
+            }
+          }
+        },
+        "shift_B_slip_pad": {
+          "mass_only_anchor": {
+            "k_0": {
+              "mass_mae_kg": {
+                "mean": 0.1815,
+                "std": 0.0
+              },
+              "risk_auroc": {
+                "mean": 0.7916,
+                "std": 0.0
+              },
+              "risk_brier": {
+                "mean": 0.179,
+                "std": 0.0
+              }
+            },
+            "k_4": {
+              "mass_mae_kg": {
+                "mean": 0.193,
+                "std": 0.0245
+              },
+              "risk_auroc": {
+                "mean": 0.7911,
+                "std": 0.001
+              },
+              "risk_brier": {
+                "mean": 0.1788,
+                "std": 0.0023
+              }
+            },
+            "k_8": {
+              "mass_mae_kg": {
+                "mean": 0.1919,
+                "std": 0.0188
+              },
+              "risk_auroc": {
+                "mean": 0.7912,
+                "std": 0.0007
+              },
+              "risk_brier": {
+                "mean": 0.179,
+                "std": 0.0019
+              }
+            },
+            "k_16": {
+              "mass_mae_kg": {
+                "mean": 0.1799,
+                "std": 0.0023
+              },
+              "risk_auroc": {
+                "mean": 0.7918,
+                "std": 0.0002
+              },
+              "risk_brier": {
+                "mean": 0.178,
+                "std": 0.001
+              }
+            }
+          },
+          "full_anchor": {
+            "k_0": {
+              "mass_mae_kg": {
+                "mean": 0.1815,
+                "std": 0.0
+              },
+              "risk_auroc": {
+                "mean": 0.7916,
+                "std": 0.0
+              },
+              "risk_brier": {
+                "mean": 0.179,
+                "std": 0.0
+              }
+            },
+            "k_4": {
+              "mass_mae_kg": {
+                "mean": 0.2363,
+                "std": 0.0342
+              },
+              "risk_auroc": {
+                "mean": 0.7854,
+                "std": 0.0068
+              },
+              "risk_brier": {
+                "mean": 0.1763,
+                "std": 0.0243
+              }
+            },
+            "k_8": {
+              "mass_mae_kg": {
+                "mean": 0.2058,
+                "std": 0.0201
+              },
+              "risk_auroc": {
+                "mean": 0.7872,
+                "std": 0.0043
+              },
+              "risk_brier": {
+                "mean": 0.1816,
+                "std": 0.0274
+              }
+            },
+            "k_16": {
+              "mass_mae_kg": {
+                "mean": 0.1844,
+                "std": 0.0042
+              },
+              "risk_auroc": {
+                "mean": 0.7888,
+                "std": 0.0019
+              },
+              "risk_brier": {
+                "mean": 0.1745,
+                "std": 0.0127
+              }
+            }
+          }
+        },
+        "shift_C_fragile_depth": {
+          "mass_only_anchor": {
+            "k_0": {
+              "mass_mae_kg": {
+                "mean": 0.1486,
+                "std": 0.0
+              },
+              "risk_auroc": {
+                "mean": 0.8422,
+                "std": 0.0
+              },
+              "risk_brier": {
+                "mean": 0.1554,
+                "std": 0.0
+              }
+            },
+            "k_4": {
+              "mass_mae_kg": {
+                "mean": 0.1526,
+                "std": 0.0042
+              },
+              "risk_auroc": {
+                "mean": 0.8374,
+                "std": 0.0019
+              },
+              "risk_brier": {
+                "mean": 0.1534,
+                "std": 0.0008
+              }
+            },
+            "k_8": {
+              "mass_mae_kg": {
+                "mean": 0.1507,
+                "std": 0.0044
+              },
+              "risk_auroc": {
+                "mean": 0.8389,
+                "std": 0.0027
+              },
+              "risk_brier": {
+                "mean": 0.154,
+                "std": 0.0011
+              }
+            },
+            "k_16": {
+              "mass_mae_kg": {
+                "mean": 0.1468,
+                "std": 0.002
+              },
+              "risk_auroc": {
+                "mean": 0.8391,
+                "std": 0.0015
+              },
+              "risk_brier": {
+                "mean": 0.1541,
+                "std": 0.0006
+              }
+            }
+          },
+          "full_anchor": {
+            "k_0": {
+              "mass_mae_kg": {
+                "mean": 0.1486,
+                "std": 0.0
+              },
+              "risk_auroc": {
+                "mean": 0.8422,
+                "std": 0.0
+              },
+              "risk_brier": {
+                "mean": 0.1554,
+                "std": 0.0
+              }
+            },
+            "k_4": {
+              "mass_mae_kg": {
+                "mean": 0.1632,
+                "std": 0.0108
+              },
+              "risk_auroc": {
+                "mean": 0.8361,
+                "std": 0.0065
+              },
+              "risk_brier": {
+                "mean": 0.1535,
+                "std": 0.0367
+              }
+            },
+            "k_8": {
+              "mass_mae_kg": {
+                "mean": 0.157,
+                "std": 0.0123
+              },
+              "risk_auroc": {
+                "mean": 0.8392,
+                "std": 0.0057
+              },
+              "risk_brier": {
+                "mean": 0.1313,
+                "std": 0.0155
+              }
+            },
+            "k_16": {
+              "mass_mae_kg": {
+                "mean": 0.1489,
+                "std": 0.0025
+              },
+              "risk_auroc": {
+                "mean": 0.8401,
+                "std": 0.0019
+              },
+              "risk_brier": {
+                "mean": 0.142,
+                "std": 0.0174
+              }
+            }
+          }
+        },
+        "shift_D_compound_all": {
+          "mass_only_anchor": {
+            "k_0": {
+              "mass_mae_kg": {
+                "mean": 0.2512,
+                "std": 0.0
+              },
+              "risk_auroc": {
+                "mean": 0.7924,
+                "std": 0.0
+              },
+              "risk_brier": {
+                "mean": 0.165,
+                "std": 0.0
+              }
+            },
+            "k_4": {
+              "mass_mae_kg": {
+                "mean": 0.1821,
+                "std": 0.0204
+              },
+              "risk_auroc": {
+                "mean": 0.7936,
+                "std": 0.0005
+              },
+              "risk_brier": {
+                "mean": 0.1678,
+                "std": 0.001
+              }
+            },
+            "k_8": {
+              "mass_mae_kg": {
+                "mean": 0.1756,
+                "std": 0.0231
+              },
+              "risk_auroc": {
+                "mean": 0.7936,
+                "std": 0.0007
+              },
+              "risk_brier": {
+                "mean": 0.1683,
+                "std": 0.0013
+              }
+            },
+            "k_16": {
+              "mass_mae_kg": {
+                "mean": 0.1611,
+                "std": 0.0205
+              },
+              "risk_auroc": {
+                "mean": 0.7942,
+                "std": 0.0005
+              },
+              "risk_brier": {
+                "mean": 0.1693,
+                "std": 0.0012
+              }
+            }
+          },
+          "full_anchor": {
+            "k_0": {
+              "mass_mae_kg": {
+                "mean": 0.2512,
+                "std": 0.0
+              },
+              "risk_auroc": {
+                "mean": 0.7924,
+                "std": 0.0
+              },
+              "risk_brier": {
+                "mean": 0.165,
+                "std": 0.0
+              }
+            },
+            "k_4": {
+              "mass_mae_kg": {
+                "mean": 0.1821,
+                "std": 0.0156
+              },
+              "risk_auroc": {
+                "mean": 0.7958,
+                "std": 0.0012
+              },
+              "risk_brier": {
+                "mean": 0.1628,
+                "std": 0.0087
+              }
+            },
+            "k_8": {
+              "mass_mae_kg": {
+                "mean": 0.1763,
+                "std": 0.0198
+              },
+              "risk_auroc": {
+                "mean": 0.7966,
+                "std": 0.0012
+              },
+              "risk_brier": {
+                "mean": 0.1607,
+                "std": 0.0107
+              }
+            },
+            "k_16": {
+              "mass_mae_kg": {
+                "mean": 0.1699,
+                "std": 0.0128
+              },
+              "risk_auroc": {
+                "mean": 0.7965,
+                "std": 0.0008
+              },
+              "risk_brier": {
+                "mean": 0.1665,
+                "std": 0.0165
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "hero_gallery_paths": [
+    "/media/hznu-303/sde/xfy/physbelief_franka/results/hero_gallery/gallery_ycb_clutter_1_ycb_073-a_lego_duplo.png",
+    "/media/hznu-303/sde/xfy/physbelief_franka/results/hero_gallery/gallery_ycb_clutter_2_ycb_065-a_cups.png",
+    "/media/hznu-303/sde/xfy/physbelief_franka/results/hero_gallery/gallery_gso_clutter_3_libero_wooden_tray.png",
+    "/media/hznu-303/sde/xfy/physbelief_franka/results/hero_gallery/gallery_libero_clutter_4_libero_moka_pot.png",
+    "/media/hznu-303/sde/xfy/physbelief_franka/results/hero_gallery/gallery_proc_irreg_5_proc_stepped_goblet.png"
+  ],
+  "wall_sec": 2244.0,
+  "n_logged_episodes": 13700
+}

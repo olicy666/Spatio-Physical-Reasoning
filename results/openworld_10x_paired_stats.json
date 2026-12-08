@@ -1,0 +1,678 @@
+{
+  "created_at": "2026-12-09 02:36:22",
+  "paired_asset_bootstrap_ci95": {
+    "bicontact_210k_dual384_vs_scale_16k_1x": {
+      "ycb_auroc_diff": {
+        "diff": 0.03392,
+        "ci95": [
+          0.02603,
+          0.04189
+        ],
+        "p_boot": 0.0
+      },
+      "ycb_neighbor_auroc_diff": {
+        "diff": 0.0302,
+        "ci95": [
+          0.01961,
+          0.04255
+        ],
+        "p_boot": 0.0
+      },
+      "ycb_mass_mae_diff_kg": {
+        "diff": -0.01392,
+        "ci95": [
+          -0.01788,
+          -0.00981
+        ],
+        "p_boot": 0.0
+      },
+      "egl_auroc_diff": {
+        "diff": 0.0419,
+        "ci95": [
+          0.02825,
+          0.05527
+        ],
+        "p_boot": 0.0
+      },
+      "real_post_auroc_diff": {
+        "diff": 0.03313,
+        "ci95": [
+          0.01477,
+          0.04988
+        ],
+        "p_boot": 0.0
+      },
+      "phys_swap_rank_diff": {
+        "diff": 0.032,
+        "ci95": [
+          0.0151,
+          0.05261
+        ],
+        "p_boot": 0.0
+      },
+      "tex_swap_drift_diff": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_boot": 1.0
+      }
+    },
+    "bicontact_210k_dual384_vs_scale_16k_iso_steps": {
+      "ycb_auroc_diff": {
+        "diff": 0.02635,
+        "ci95": [
+          0.01635,
+          0.036
+        ],
+        "p_boot": 0.0
+      },
+      "ycb_neighbor_auroc_diff": {
+        "diff": 0.05617,
+        "ci95": [
+          0.04552,
+          0.06862
+        ],
+        "p_boot": 0.0
+      },
+      "ycb_mass_mae_diff_kg": {
+        "diff": -0.01633,
+        "ci95": [
+          -0.02073,
+          -0.01215
+        ],
+        "p_boot": 0.0
+      },
+      "egl_auroc_diff": {
+        "diff": 0.03081,
+        "ci95": [
+          0.01751,
+          0.04456
+        ],
+        "p_boot": 0.0
+      },
+      "real_post_auroc_diff": {
+        "diff": 0.01114,
+        "ci95": [
+          -0.00757,
+          0.02752
+        ],
+        "p_boot": 0.24
+      },
+      "phys_swap_rank_diff": {
+        "diff": 0.024,
+        "ci95": [
+          0.00931,
+          0.04085
+        ],
+        "p_boot": 0.0
+      },
+      "tex_swap_drift_diff": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_boot": 1.0
+      }
+    },
+    "bicontact_210k_dual384_vs_ablate_dual256_2.4M": {
+      "ycb_auroc_diff": {
+        "diff": 2e-05,
+        "ci95": [
+          -0.00619,
+          0.00664
+        ],
+        "p_boot": 0.936
+      },
+      "ycb_neighbor_auroc_diff": {
+        "diff": 0.01433,
+        "ci95": [
+          0.007,
+          0.02282
+        ],
+        "p_boot": 0.0
+      },
+      "ycb_mass_mae_diff_kg": {
+        "diff": -0.00381,
+        "ci95": [
+          -0.00652,
+          -0.00152
+        ],
+        "p_boot": 0.0
+      },
+      "egl_auroc_diff": {
+        "diff": 0.00958,
+        "ci95": [
+          -1e-05,
+          0.02005
+        ],
+        "p_boot": 0.052
+      },
+      "real_post_auroc_diff": {
+        "diff": -0.00099,
+        "ci95": [
+          -0.02028,
+          0.01639
+        ],
+        "p_boot": 0.836
+      },
+      "phys_swap_rank_diff": {
+        "diff": -0.004,
+        "ci95": [
+          -0.0173,
+          0.00712
+        ],
+        "p_boot": 0.484
+      },
+      "tex_swap_drift_diff": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_boot": 1.0
+      }
+    },
+    "bicontact_210k_dual384_vs_ablate_merged_cloud": {
+      "ycb_auroc_diff": {
+        "diff": -0.00194,
+        "ci95": [
+          -0.00969,
+          0.00495
+        ],
+        "p_boot": 0.548
+      },
+      "ycb_neighbor_auroc_diff": {
+        "diff": -0.01082,
+        "ci95": [
+          -0.02297,
+          0.00144
+        ],
+        "p_boot": 0.076
+      },
+      "ycb_mass_mae_diff_kg": {
+        "diff": -0.00155,
+        "ci95": [
+          -0.00377,
+          0.00052
+        ],
+        "p_boot": 0.148
+      },
+      "egl_auroc_diff": {
+        "diff": 0.00213,
+        "ci95": [
+          -0.0077,
+          0.0117
+        ],
+        "p_boot": 0.704
+      },
+      "real_post_auroc_diff": {
+        "diff": -0.00278,
+        "ci95": [
+          -0.02064,
+          0.01227
+        ],
+        "p_boot": 0.712
+      },
+      "phys_swap_rank_diff": {
+        "diff": 0.01,
+        "ci95": [
+          -0.00453,
+          0.02374
+        ],
+        "p_boot": 0.252
+      },
+      "tex_swap_drift_diff": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_boot": 1.0
+      }
+    },
+    "bicontact_210k_dual384_vs_ablate_target_only": {
+      "ycb_auroc_diff": {
+        "diff": 0.01269,
+        "ci95": [
+          0.00445,
+          0.02115
+        ],
+        "p_boot": 0.004
+      },
+      "ycb_neighbor_auroc_diff": {
+        "diff": 0.12822,
+        "ci95": [
+          0.10279,
+          0.15532
+        ],
+        "p_boot": 0.0
+      },
+      "ycb_mass_mae_diff_kg": {
+        "diff": -0.00089,
+        "ci95": [
+          -0.00293,
+          0.00093
+        ],
+        "p_boot": 0.304
+      },
+      "egl_auroc_diff": {
+        "diff": 0.0208,
+        "ci95": [
+          0.00971,
+          0.03172
+        ],
+        "p_boot": 0.0
+      },
+      "real_post_auroc_diff": {
+        "diff": 0.00703,
+        "ci95": [
+          -0.00852,
+          0.02342
+        ],
+        "p_boot": 0.456
+      },
+      "phys_swap_rank_diff": {
+        "diff": 0.019,
+        "ci95": [
+          0.00303,
+          0.03933
+        ],
+        "p_boot": 0.016
+      },
+      "tex_swap_drift_diff": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_boot": 1.0
+      }
+    },
+    "bicontact_210k_dual384_vs_ablate_unit_sphere": {
+      "ycb_auroc_diff": {
+        "diff": 0.02081,
+        "ci95": [
+          -0.00164,
+          0.04175
+        ],
+        "p_boot": 0.064
+      },
+      "ycb_neighbor_auroc_diff": {
+        "diff": 0.00264,
+        "ci95": [
+          -0.01111,
+          0.01625
+        ],
+        "p_boot": 0.74
+      },
+      "ycb_mass_mae_diff_kg": {
+        "diff": -0.00121,
+        "ci95": [
+          -0.0057,
+          0.00322
+        ],
+        "p_boot": 0.632
+      },
+      "egl_auroc_diff": {
+        "diff": 0.02121,
+        "ci95": [
+          -0.00043,
+          0.04286
+        ],
+        "p_boot": 0.068
+      },
+      "real_post_auroc_diff": {
+        "diff": 0.02854,
+        "ci95": [
+          -0.00583,
+          0.0735
+        ],
+        "p_boot": 0.132
+      },
+      "phys_swap_rank_diff": {
+        "diff": 0.011,
+        "ci95": [
+          -0.00869,
+          0.03667
+        ],
+        "p_boot": 0.364
+      },
+      "tex_swap_drift_diff": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_boot": 1.0
+      }
+    },
+    "bicontact_210k_dual384_vs_ablate_entangled_native_rgb": {
+      "ycb_auroc_diff": {
+        "diff": -0.00192,
+        "ci95": [
+          -0.01138,
+          0.00697
+        ],
+        "p_boot": 0.652
+      },
+      "ycb_neighbor_auroc_diff": {
+        "diff": 0.01533,
+        "ci95": [
+          0.00428,
+          0.02668
+        ],
+        "p_boot": 0.008
+      },
+      "ycb_mass_mae_diff_kg": {
+        "diff": -0.00276,
+        "ci95": [
+          -0.00601,
+          0.00116
+        ],
+        "p_boot": 0.148
+      },
+      "egl_auroc_diff": {
+        "diff": -0.00193,
+        "ci95": [
+          -0.01182,
+          0.00767
+        ],
+        "p_boot": 0.612
+      },
+      "real_post_auroc_diff": {
+        "diff": -0.00954,
+        "ci95": [
+          -0.02747,
+          0.00952
+        ],
+        "p_boot": 0.32
+      },
+      "phys_swap_rank_diff": {
+        "diff": 0.026,
+        "ci95": [
+          -0.002,
+          0.05599
+        ],
+        "p_boot": 0.084
+      },
+      "tex_swap_drift_diff": {
+        "diff": -0.06229,
+        "ci95": [
+          -0.0709,
+          -0.05503
+        ],
+        "p_boot": 0.0
+      }
+    },
+    "bicontact_210k_dual384_vs_ablate_entangled_native_rgb_dr": {
+      "ycb_auroc_diff": {
+        "diff": -7e-05,
+        "ci95": [
+          -0.00896,
+          0.00875
+        ],
+        "p_boot": 0.944
+      },
+      "ycb_neighbor_auroc_diff": {
+        "diff": 0.01724,
+        "ci95": [
+          0.00757,
+          0.02747
+        ],
+        "p_boot": 0.0
+      },
+      "ycb_mass_mae_diff_kg": {
+        "diff": 0.0012,
+        "ci95": [
+          -0.00209,
+          0.00395
+        ],
+        "p_boot": 0.52
+      },
+      "egl_auroc_diff": {
+        "diff": 0.00611,
+        "ci95": [
+          -0.0023,
+          0.0153
+        ],
+        "p_boot": 0.16
+      },
+      "real_post_auroc_diff": {
+        "diff": 0.00582,
+        "ci95": [
+          -0.01083,
+          0.02049
+        ],
+        "p_boot": 0.492
+      },
+      "phys_swap_rank_diff": {
+        "diff": 0.007,
+        "ci95": [
+          -0.0094,
+          0.02564
+        ],
+        "p_boot": 0.584
+      },
+      "tex_swap_drift_diff": {
+        "diff": -0.00386,
+        "ci95": [
+          -0.00422,
+          -0.00358
+        ],
+        "p_boot": 0.0
+      }
+    },
+    "bicontact_210k_dual384_vs_ablate_entangled_corr_rgb": {
+      "ycb_auroc_diff": {
+        "diff": 0.01719,
+        "ci95": [
+          0.00592,
+          0.02753
+        ],
+        "p_boot": 0.004
+      },
+      "ycb_neighbor_auroc_diff": {
+        "diff": 0.01022,
+        "ci95": [
+          -0.0024,
+          0.02331
+        ],
+        "p_boot": 0.128
+      },
+      "ycb_mass_mae_diff_kg": {
+        "diff": -0.04938,
+        "ci95": [
+          -0.06248,
+          -0.03694
+        ],
+        "p_boot": 0.0
+      },
+      "egl_auroc_diff": {
+        "diff": 0.00692,
+        "ci95": [
+          -0.00639,
+          0.01997
+        ],
+        "p_boot": 0.336
+      },
+      "real_post_auroc_diff": {
+        "diff": 0.01381,
+        "ci95": [
+          -0.01402,
+          0.04095
+        ],
+        "p_boot": 0.348
+      },
+      "phys_swap_rank_diff": {
+        "diff": 0.048,
+        "ci95": [
+          0.01658,
+          0.08291
+        ],
+        "p_boot": 0.0
+      },
+      "tex_swap_drift_diff": {
+        "diff": -0.09335,
+        "ci95": [
+          -0.10547,
+          -0.08459
+        ],
+        "p_boot": 0.0
+      }
+    },
+    "bicontact_210k_dual384_vs_ablate_entangled_corr_rgb_dr": {
+      "ycb_auroc_diff": {
+        "diff": -0.0011,
+        "ci95": [
+          -0.01075,
+          0.00948
+        ],
+        "p_boot": 0.96
+      },
+      "ycb_neighbor_auroc_diff": {
+        "diff": 0.01712,
+        "ci95": [
+          0.00775,
+          0.02927
+        ],
+        "p_boot": 0.0
+      },
+      "ycb_mass_mae_diff_kg": {
+        "diff": -0.00394,
+        "ci95": [
+          -0.00717,
+          -0.00119
+        ],
+        "p_boot": 0.012
+      },
+      "egl_auroc_diff": {
+        "diff": 0.00297,
+        "ci95": [
+          -0.0053,
+          0.01141
+        ],
+        "p_boot": 0.512
+      },
+      "real_post_auroc_diff": {
+        "diff": -0.00159,
+        "ci95": [
+          -0.02055,
+          0.0159
+        ],
+        "p_boot": 0.836
+      },
+      "phys_swap_rank_diff": {
+        "diff": 0.002,
+        "ci95": [
+          -0.00887,
+          0.01254
+        ],
+        "p_boot": 0.752
+      },
+      "tex_swap_drift_diff": {
+        "diff": -0.01072,
+        "ci95": [
+          -0.01168,
+          -0.00991
+        ],
+        "p_boot": 0.0
+      }
+    }
+  },
+  "posterior_coverage_calibration": {
+    "bicontact_210k_dual384": {
+      "seen_fitted_sigma_scale": 0.7271,
+      "ood_mass_mae_kg": 0.1478,
+      "raw_cov90": 0.794,
+      "raw_width90_kg": 0.4529,
+      "raw_nll": -1.4164,
+      "cal_cov90": 0.629,
+      "cal_width90_kg": 0.3293,
+      "cal_nll": -0.6917,
+      "cov90_probe_clean_raw": 0.8098,
+      "cov90_probe_clean_cal": 0.6793,
+      "cov90_probe_disturbed_raw": 0.7746,
+      "cov90_probe_disturbed_cal": 0.567,
+      "n_probe_clean": 552,
+      "n_probe_disturbed": 448
+    },
+    "scale_16k_1x": {
+      "seen_fitted_sigma_scale": 0.8734,
+      "ood_mass_mae_kg": 0.1541,
+      "raw_cov90": 0.881,
+      "raw_width90_kg": 0.5986,
+      "raw_nll": -1.7291,
+      "cal_cov90": 0.826,
+      "cal_width90_kg": 0.5229,
+      "cal_nll": -1.6798,
+      "cov90_probe_clean_raw": 0.8641,
+      "cov90_probe_clean_cal": 0.8134,
+      "cov90_probe_disturbed_raw": 0.9018,
+      "cov90_probe_disturbed_cal": 0.8415,
+      "n_probe_clean": 552,
+      "n_probe_disturbed": 448
+    },
+    "ablate_entangled_native_rgb": {
+      "seen_fitted_sigma_scale": 0.7055,
+      "ood_mass_mae_kg": 0.1472,
+      "raw_cov90": 0.784,
+      "raw_width90_kg": 0.4644,
+      "raw_nll": -1.351,
+      "cal_cov90": 0.642,
+      "cal_width90_kg": 0.3276,
+      "cal_nll": -0.4647,
+      "cov90_probe_clean_raw": 0.8152,
+      "cov90_probe_clean_cal": 0.712,
+      "cov90_probe_disturbed_raw": 0.7455,
+      "cov90_probe_disturbed_cal": 0.5558,
+      "n_probe_clean": 552,
+      "n_probe_disturbed": 448
+    },
+    "ablate_entangled_corr_rgb": {
+      "seen_fitted_sigma_scale": 0.6676,
+      "ood_mass_mae_kg": 0.1631,
+      "raw_cov90": 0.71,
+      "raw_width90_kg": 0.3497,
+      "raw_nll": -0.928,
+      "cal_cov90": 0.573,
+      "cal_width90_kg": 0.2334,
+      "cal_nll": 0.8836,
+      "cov90_probe_clean_raw": 0.8822,
+      "cov90_probe_clean_cal": 0.7536,
+      "cov90_probe_disturbed_raw": 0.4978,
+      "cov90_probe_disturbed_cal": 0.3504,
+      "n_probe_clean": 552,
+      "n_probe_disturbed": 448
+    }
+  },
+  "cpu_1thread_latency": {
+    "bicontact_210k_dual384": {
+      "params_m": 5.167,
+      "cpu_1t_risk_b1_ms": 23.49,
+      "cpu_1t_risk_b6_ms": 81.1
+    },
+    "ablate_dual256_2.4M": {
+      "params_m": 2.411,
+      "cpu_1t_risk_b1_ms": 20.77,
+      "cpu_1t_risk_b6_ms": 59.67
+    },
+    "ablate_merged_cloud": {
+      "params_m": 5.462,
+      "cpu_1t_risk_b1_ms": 25.83,
+      "cpu_1t_risk_b6_ms": 98.66
+    },
+    "ablate_target_only": {
+      "params_m": 4.278,
+      "cpu_1t_risk_b1_ms": 16.52,
+      "cpu_1t_risk_b6_ms": 54.24
+    },
+    "ablate_entangled_native_rgb": {
+      "params_m": 5.517,
+      "cpu_1t_risk_b1_ms": 24.26,
+      "cpu_1t_risk_b6_ms": 80.11
+    }
+  }
+}

@@ -17,9 +17,11 @@ env/
 # Large model weights, datasets, renders, and logs
 checkpoints/
 data/
+figures_out/
 outputs/
 renders/
 videos/
+results/*.jsonl
 hf_cache/
 wandb/
 *.pt
