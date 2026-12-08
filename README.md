@@ -1,4 +1,4 @@
-# PhysBelief: Epistemic Visual Gating and One Bidirectional 3D Contact World Model for Physically Ambiguous Manipulation
+# BiContact: Resolving Physical Ambiguity with One Bidirectional World Model
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-ee4c2c?logo=pytorch&logoColor=white)](https://pytorch.org/)
@@ -6,7 +6,7 @@
 [![HuggingFace Dataset](https://img.shields.io/badge/HuggingFace-Dataset%20%26%20Checkpoints-ffd21e?logo=huggingface&logoColor=000)](https://huggingface.co/datasets/ShowRison/Spatio-Physical-Reasoning)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1e3a5f.svg)](LICENSE)
 
-> Official implementation, simulation environments, benchmarks, and verified JSON logs for **PhysBelief** (*Spatio-Physical Reasoning for Physically Ambiguous Manipulation*).
+> Official implementation, MuJoCo 7-DoF Franka environments, benchmarks, and verified JSON logs for **BiContact** (*Resolving Physical Ambiguity with One Bidirectional World Model*).
 
 <p align="center">
   <a href="https://huggingface.co/datasets/ShowRison/Spatio-Physical-Reasoning"><strong>🤗 Dataset &amp; Checkpoints (HuggingFace)</strong></a>
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/physbelief_teaser.png" alt="PhysBelief Overview Teaser" width="100%">
+  <img src="assets/bicontact_teaser.png" alt="BiContact Overview Teaser" width="100%">
 </p>
 
 ---
@@ -28,16 +28,16 @@
 
 Everyday robotic manipulation confronts partial observability whenever surface appearance conceals internal mass, center of mass, sliding friction, wall fragility, or mechanical interlocks. Scaling passive vision-language models (VLMs) from `2B` to `8B` improves visual semantics (`92.7% → 95.8%`) yet leaves active probing at `0%` and identical-twin accuracy pinned to the `50%` Fano bound, whereas unconditional probing (*Always-Probe*) spills adjacent open liquids (`17.1%`), wastes `4–5×` redundant probes across repeated grasps, and stalls on concealed latches.
 
-**PhysBelief** resolves both failure modes on a torque-controlled 7-DoF Franka Emika Panda arm with four tightly integrated components:
+**BiContact** resolves both failures on a torque-controlled 7-DoF Franka Emika Panda arm with one **1.98M-parameter bidirectional 3D contact world model** and three tightly coupled components:
 
 1. **Zero-RGB Bidirectional 3D Contact World Model (`1.98M`)** (`src/paper_scale/world_model_v2.py`, `src/phys_layer/bidirectional_layer.py`):
    - Operates strictly on 512-point camera-backprojected depth clouds (zero RGB channels) and unified 500 Hz task-space wrist wrenches (`s_ee = r_lev q`, `F_ee = τ / r_lev`).
-   - Couples forward trajectory / expected-onset-force prediction (`f_fwd`), calibrated failure-risk & probe Value-of-Information (`f_risk`), and heteroscedastic $\beta$-NLL inverse belief updating (`f_inv`) in one backbone.
-2. **Training-Free Counterfactual Identifiability Gate (`CIG`) & VoI Probe Arbitration** (`src/phys_layer/counterfactual_gate.py`, `scripts/run_cig_epistemic_eval.py`):
+   - Couples forward trajectory / expected-onset-force prediction (`f_fwd`), calibrated failure-risk & probe value-of-information (`f_risk`), and heteroscedastic $\beta$-NLL inverse belief updating (`f_inv`) in one backbone.
+2. **Training-Free Counterfactual Visual Gating & VoI Probing** (`src/phys_layer/counterfactual_gate.py`, `scripts/run_cig_epistemic_eval.py`):
    - Queries any frozen VLM (`Qwen3-VL-4B/8B`, `Qwen2.5-VL-7B`) with an object-agnostic counterfactual invariance test (`0` weight edits, `ΔSem = 0.0 pp`, `97.1%–98.9%` identifiability F1), paired with world-model VoI gating (`VoI > 0.06`) to suppress redundant clear-vessel and hazardous probes.
-3. **Compliant-Onset Physical Memory (`PhysMem`) & Tactile-Verified `Wakeup-LoRA` Recovery** (`src/phys_layer/compliant_controller.py`, `scripts/run_ood_10x_benchmark.py`):
-   - Caches inverse world-model posteriors across rounds while monitoring 500 Hz vertical onset wrenches under a `7.3 N` compliant grip cap to detect and recover from silent mid-episode mass flips in flight.
-   - When an articulated pull stalls (`>5.8 N`), tactile-verified Top-2 recovery pairs a non-destructive `0.68` verification pull (`<0.72` snap limit) with lightweight `Wakeup-LoRA` stop diagnosis (`0/800` latch snaps) and 500 Hz PD home-pose transit between multi-step stations.
+3. **Compliant-Onset Memory & Tactile-Verified Stop Recovery** (`src/phys_layer/compliant_controller.py`, `scripts/run_ood_10x_benchmark.py`):
+   - Caches inverse world-model posteriors across rounds while monitoring 500 Hz vertical onset wrenches under a `7.3 N` compliant grip cap to catch and recover from silent mid-episode mass flips in flight.
+   - When an articulated pull stalls (`>5.8 N`), tactile-verified Top-2 recovery pairs a non-destructive `0.68` verification pull (`<0.72` snap limit) with a lightweight stop-wakeup LoRA adapter (`0/800` latch snaps) and 500 Hz PD home-pose transit between multi-step stations.
 4. **16-Anchor Multi-Domain Sim-to-Real Adaptation** (`src/calibration/`, `scripts/run_franka_s4_sim2real.py`):
    - Freezes the `1.67M` zero-RGB 3D encoder and adapts only the `309k` physical heads via median bias refill, `2.6`-MAD outlier rejection, and nominal risk replay across shifted robot dynamics.
 
@@ -47,22 +47,22 @@ Everyday robotic manipulation confronts partial observability whenever surface a
 
 All numbers reported in the paper are persisted verbatim in [`results/franka_7dof/`](results/franka_7dof/) and reproducible via `scripts/`.
 
-### 1. Multi-Scale VLM Scaling Diagnosis & Zero-Training `CIG` Calibration
+### 1. Multi-Scale VLM Scaling Diagnosis & Training-Free Counterfactual Gating
 
 | Setting / Backbone | Scope | Verified Headline Metrics | Source JSON |
 |---|---|---|---|
 | **Passive VLM Scaling** (`Qwen3-VL-2B/4B/8B`, `Qwen2.5-VL-3B/7B`) | `360` clean 3-tier studio scenes (`T1 Congruent`, `T2 Counter-Intuitive`, `T3 Identical Twins`) | Semantics `92.7% → 95.8%`, `T1` `50.8% → 85.0%`, yet `T2` drops `45.8% → 18.3% → 33.3%`, `T3 = 50.0%` (Fano bound), **Active Probes = `0.0%`**, ECE `0.389–0.481` | [`vlm_scaling_diagnosis_360.json`](results/franka_7dof/vlm_scaling_diagnosis_360.json) |
-| **+ `CIG` (0-Train)** (`Qwen3-4B`, `Qwen3-8B`, `Qwen2.5-7B`) | Same `360` scenes + `120` non-cup articulated mechanisms (zero weight edits, `ΔSem = 0.0 pp`) | Identifiability F1 **`98.9%` / `97.1%` / `98.6%`**, `T2/T3` ECE **`0.052`** (`−87%` to `−89%`), `σ_op/σ_vis = 2.64×–3.71×`, **`100%`** T1-Clear / T2–T3 interactive / non-cup hidden-resistance recall | [`cig_epistemic_eval_3vlm.json`](results/franka_7dof/cig_epistemic_eval_3vlm.json) |
+| **+ CF Gate (0-Train)** (`Qwen3-4B`, `Qwen3-8B`, `Qwen2.5-7B`) | Same `360` scenes + `120` non-cup articulated mechanisms (zero weight edits, `ΔSem = 0.0 pp`) | Identifiability F1 **`98.9%` / `97.1%` / `98.6%`**, `T2/T3` ECE **`0.052`** (`−87%` to `−89%`), `σ_op/σ_vis = 2.64×–3.71×`, **`100%`** T1-Clear / T2–T3 interactive / non-cup hidden-resistance recall | [`cig_epistemic_eval_3vlm.json`](results/franka_7dof/cig_epistemic_eval_3vlm.json) |
 
 ### 2. 10× Multi-Horizon Closed-Loop 7-DoF Franka OOD Suite (`6,700` Steps/Method · 5 Seeds)
 
 100% live 500 Hz MuJoCo 4.1.0 torque-controlled OSC with frictional two-finger parallel grasping (zero weld constraints), real EGL depth-camera backprojection, and zero simulator-oracle shortcuts ([`ood_suite_10x_5seed.json`](results/franka_7dof/ood_suite_10x_5seed.json)):
 
-| Benchmark | Horizon / Scale | Open-Loop VLM | Always-Probe + Bi-WM | **PhysBelief (Ours)** | Key Gain |
+| Benchmark | Horizon / Scale | Open-Loop VLM | Always-Probe + Bi-WM | **BiContact (Ours)** | Key Gain |
 |---|---|---|---|---|---|
 | **OOD-1 Unseen Rigid** | Short (`1,200` trials) | `50.0%` (`0.00` prb) | `99.2%` (`1.00` prb, `13.0s`) | **`98.5 ± 1.1%`** (`0.63` prb, `10.2s`) | **`−42%`** clear-vessel probes (`0.46 → 0.27`) |
 | **OOD-2 Hazard Probe** | Short (`800` trials) | `50.0%` (`50.0%` spill) | `82.4%` (`17.1%` spill, `13.0s`) | **`90.4 ± 2.1%`** (**`9.6%`** spill, **`9.5s`**) | **`+8.0 pp`** success, **`−44%`** spills, **`−27%`** time |
-| **OOD-3 Articulated** | Short (`800` trials) | `38.8%` (`184` snaps) | `19.1%` (`647` stalls, w/o VLM) | **`92.8 ± 1.1%`** (**`0/800`** snaps) | Eliminates all latch snaps via `Wakeup-LoRA` |
+| **OOD-3 Articulated** | Short (`800` trials) | `38.8%` (`184` snaps) | `19.1%` (`647` stalls, w/o VLM) | **`92.8 ± 1.1%`** (**`0/800`** snaps) | Eliminates all latch snaps via stop-wakeup LoRA |
 | **OOD-4A 5-Round** | Long (`1,500` grasps) | `50.0%` (`27.5s`) | `99.7%` (`5.00` prb, `65.0s`) | **`97.7 ± 1.9%`** (**`0.75`** prb, **`33.1s`**) | **`−85%`** probes, **`−49.1%`** robot time |
 | **OOD-4B 3-Step Chain** | Long (`1,200` steps) | `0.0%` (`43.0%` irrev.) | `11.2%` (`9.0%` irrev.) | **`76.2 ± 2.0%`** (**`7.5%`** irrev.) | **`6.8×`** vs. Always-Probe, `−80.7%` Step 2+3 fails |
 | **OOD-5 R3 Mass Flip** | Long (`1,200` grasps) | — | `99.3/99.7%` (`4.00` prb, `52.0s`) | **`99.3/99.0%`** (`1.52` prb, **`31.0s`**) | vs. `0.7%` Static / `57.0%` Post-Fail (`−40.4%` time) |
@@ -84,14 +84,14 @@ All numbers reported in the paper are persisted verbatim in [`results/franka_7do
 ```text
 Spatio-Physical-Reasoning/
 ├── assets/
-│   ├── physbelief_teaser.png                # Paper Figure 1 Teaser overview
+│   ├── bicontact_teaser.png                 # Paper Figure 1 Teaser overview
 │   ├── teaser_franka_showcase.png           # 7-DoF Franka MuJoCo scene gallery
 │   ├── benchmark_overview.png               # Extended benchmark overview
 │   └── eval_scenes/                         # Counterfactual evaluation scenes
 ├── src/
-│   ├── phys_layer/                          # Core PhysBelief control stack:
-│   │   ├── counterfactual_gate.py           #   - Training-free Counterfactual Identifiability Gate (CIG)
-│   │   ├── bidirectional_layer.py           #   - Bidirectional 3D World Model wrapper, VoI gate & PhysMem
+│   ├── phys_layer/                          # Core BiContact control stack:
+│   │   ├── counterfactual_gate.py           #   - Training-free counterfactual visual gate
+│   │   ├── bidirectional_layer.py           #   - Bidirectional 3D world model wrapper, VoI gate & memory
 │   │   └── compliant_controller.py          #   - 7.3 N compliant-onset lift, safe articulated recovery & PD home
 │   ├── franka/                              # 7-DoF Franka Panda 500 Hz OSC + parallel-gripper MuJoCo env
 │   ├── paper_scale/                         # 12-family 3D objects, 1.98M EdgeConv+Set-Transformer WM, Wakeup-LoRA data
@@ -168,7 +168,7 @@ PYTHONPATH=. python -m unittest discover -s tests -v
 PYTHONPATH=. python scripts/build_paper_figures.py
 ```
 
-### 5. Reproduce the Full PhysBelief 7-DoF Franka GPU Suite
+### 5. Reproduce the Full BiContact 7-DoF Franka GPU Suite
 
 All scripts default to paths relative to the repository root (override via `SPR_WORK_DIR=/path/to/workdir` and optional local model paths `QWEN3_4B_LOCAL_DIR`, `QWEN3_8B_LOCAL_DIR`, `QWEN25_7B_LOCAL_DIR`):
 

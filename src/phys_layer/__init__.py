@@ -1,9 +1,9 @@
 """
-PhysBelief Physical Intuition Layer
-===================================
-Training-Free Counterfactual Identifiability Gate (CIG)
+BiContact Physical Intuition & Control Layer
+============================================
+Training-Free Counterfactual Visual Gate
   + Zero-RGB Bidirectional 3D Contact World Model (Forward Risk + VoI Gate + Inverse Dynamics)
-  + Compliant-Onset Surprise-Adaptive Physical Memory (PhysMem)
+  + Compliant-Onset Surprise-Adaptive Physical Memory
   + Zero-Oracle Tactile-Verified Articulated Hypothesis Recovery.
 
 Zero backbone weight edits. Zero task-specific cup/transparency classifiers.

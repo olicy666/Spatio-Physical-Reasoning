@@ -179,9 +179,9 @@ def build_fig_epistemic_frontend():
     ax.legend(loc="upper left", ncol=2, frameon=False, handlelength=0.95,
               handletextpad=0.28, columnspacing=0.50, labelspacing=0.12, fontsize=5.45)
 
-    # --- (b) Zero-Training CIG Across 3 Frozen VLMs ---
+    # --- (b) Zero-Training CF Gate Across 3 Frozen VLMs ---
     ax = axes[1]
-    style_sm_axis(ax, "(b)", "CIG calibration ($\\Delta$Sem${=}0$)")
+    style_sm_axis(ax, "(b)", "CF gate calibration ($\\Delta$Sem${=}0$)")
     xm = np.arange(3)
     w = 0.29
     zs_ece = ROUTE_A_3VLM["zs_ece"]
@@ -189,7 +189,7 @@ def build_fig_epistemic_frontend():
     f1s = ROUTE_A_3VLM["ra_f1"]
 
     ax.bar(xm - w / 2, zs_ece, width=w, color=THEIRS, label="Zero-shot")
-    ax.bar(xm + w / 2, ra_ece, width=w, color=OURS, label="+ CIG (0-train)")
+    ax.bar(xm + w / 2, ra_ece, width=w, color=OURS, label="+ CF Gate (0-train)")
 
     for i, (ze, re, f1) in enumerate(zip(zs_ece, ra_ece, f1s)):
         ax.text(i - w / 2, ze + 0.012, f"{ze:.2f}", ha="center", va="bottom",
@@ -212,7 +212,7 @@ def build_fig_epistemic_frontend():
     # --- (c) OOD-3 Articulated Stop Division of Labor (N=800) ---
     ax = axes[2]
     style_sm_axis(ax, "(c)", "Articulated wakeup ($N{=}800$)")
-    cats = ["Open\nLoop", "Always\nno VLM", "Frozen 8B\n(Safe)", "Wakeup\nLoRA"]
+    cats = ["Open\nLoop", "Always\nno VLM", "8B\nSafe", "BiContact\n(+LoRA)"]
     keys = ["open_loop", "always_novlm", "q3_8b_v2", "s2_lora_v2"]
     succ_c = [OOD_10X["ood3"][k]["succ"] for k in keys]
     std_c = [OOD_10X["ood3"][k]["std"] for k in keys]
@@ -278,22 +278,22 @@ def build_fig_ood_10x_suite():
                    marker=mk, s=sz, linewidths=1.1, zorder=4)
 
     ax.text(0.05, 50.5, "Open-Loop (50.0%)", fontsize=5.6, color=THEIRS_DARK, ha="left", va="center")
-    ax.text(0.58, 62.5, "CIG w/o InvWM\n(66.5%)", fontsize=5.5, color=THEIRS, ha="center", va="top", linespacing=0.92)
+    ax.text(0.58, 62.5, "CF Gate w/o InvWM\n(66.5%)", fontsize=5.5, color=THEIRS, ha="center", va="top", linespacing=0.92)
     ax.annotate("Always-Probe\n(99.2%, 13.0 s)", xy=(1.00, 97.6), xytext=(1.05, 81.5),
                 fontsize=5.4, color=THEIRS_DARK, ha="right", va="top", linespacing=0.92,
                 arrowprops=dict(arrowstyle="->", color=THEIRS_DARK, lw=0.6))
-    ax.annotate("CIG w/o VoI (Cl=0.46p)", xy=(0.731, 97.6), xytext=(0.01, 72.5),
+    ax.annotate("w/o VoI (Cl=0.46p)", xy=(0.731, 97.6), xytext=(0.01, 72.5),
                 fontsize=5.35, color=CONTEXT, ha="left", va="center",
                 arrowprops=dict(arrowstyle="->", color=OURS_SUB, lw=0.6))
 
-    # Highlight PhysBelief VoI (v2)
+    # Highlight BiContact
     ax.scatter([d1["q3_8b_v2"]["probes"]], [d1["q3_8b_v2"]["succ"]], color=HIGHLIGHT, s=110, zorder=2)
     ax.scatter([d1["q3_8b_v2"]["probes"]], [d1["q3_8b_v2"]["succ"]], color=OURS, marker="o", s=34, zorder=5)
     ax.errorbar([d1["q3_8b_v2"]["probes"]], [d1["q3_8b_v2"]["succ"]], yerr=[d1["q3_8b_v2"]["std"]],
                 fmt="none", ecolor=OURS, elinewidth=0.8, capsize=1.6, zorder=6)
-    ax.annotate("PhysBelief VoI (98.5%)\nCl: 0.46$\\to$0.27 ($-$42%)",
+    ax.annotate("BiContact (98.5%)\nCl: 0.46$\\to$0.27 ($-$42%)",
                 xy=(0.615, 97.8), xytext=(0.01, 93.0),
-                fontsize=5.4, fontweight="bold", color=OURS, ha="left", va="top", linespacing=0.92,
+                fontsize=5.4, fontweight="bold", color=OURS, ha="left", va="top", linespacing=1.05,
                 arrowprops=dict(arrowstyle="->", color=OURS, lw=0.7))
     ax.annotate("", xy=(0.634, 107.2), xytext=(1.000, 107.2),
                 arrowprops=dict(arrowstyle="<->", color=OURS, lw=0.75))
@@ -310,7 +310,7 @@ def build_fig_ood_10x_suite():
     style_sm_axis(ax, "(b)", "OOD-2: Hazardous probe ($N{=}800$)")
     d2 = OOD_10X["ood2"]
     m2 = [("open_loop", "Open\nLoop"), ("always_biwm", "Always\nProbe"),
-          ("q3_8b_v1", "w/o VoI\n(CIG)"), ("q3_8b_v2", "Ours\n(VoI)")]
+          ("q3_8b_v1", "w/o\nVoI"), ("q3_8b_v2", "BiContact\n(Ours)")]
     x2 = np.arange(len(m2))
     w2 = 0.28
     s2 = [d2[k]["succ"] for k, _ in m2]
@@ -339,7 +339,7 @@ def build_fig_ood_10x_suite():
             bbox=dict(boxstyle="round,pad=0.12", facecolor=HIGHLIGHT, edgecolor="none"))
 
     ax.set_xticks(x2)
-    xt = ax.set_xticklabels([lbl for _, lbl in m2], fontsize=5.75)
+    xt = ax.set_xticklabels([lbl for _, lbl in m2], fontsize=5.55)
     xt[-1].set_fontweight("bold")
     xt[-1].set_color(OURS)
     ax.set_xlim(-0.55, 3.72)
@@ -354,7 +354,7 @@ def build_fig_ood_10x_suite():
     style_sm_axis(ax, "(c)", "OOD-3: Articulated fails ($/800$)")
     d3 = OOD_10X["ood3"]
     m3 = [("open_loop", "Open\nLoop"), ("always_novlm", "Always\nno VLM"),
-          ("q3_8b_v1", "8B\nTop-1"), ("q3_8b_v2", "8B\nSafe"), ("s2_lora_v2", "Wakeup\nLoRA")]
+          ("q3_8b_v1", "8B\nTop-1"), ("q3_8b_v2", "8B\nSafe"), ("s2_lora_v2", "BiContact\n(+LoRA)")]
     x3 = np.arange(len(m3))
     w3 = 0.48
     snaps = np.array([d3[k]["snaps"] for k, _ in m3])
@@ -394,7 +394,7 @@ def build_fig_ood_10x_suite():
             linestyle=":", marker="s", markersize=2.9, markerfacecolor="white",
             label="Always+Mem (1.00p, 35.0 s)")
     ax.plot(rds, d4a["ours_v2_mem"]["probes_r"], color=OURS, linewidth=1.8,
-            linestyle="-", marker="o", markersize=3.5, label="PhysBelief (0.75p, 33.1 s)")
+            linestyle="-", marker="o", markersize=3.5, label="BiContact (0.75p, 33.1 s)")
 
     ax.annotate("$-$49% robot time\n(97.7% 5-rd surv.)", xy=(2.4, 0.03), xytext=(3.15, 0.25),
                 fontsize=5.6, fontweight="bold", color=OURS, ha="center", va="center",
@@ -431,7 +431,7 @@ def build_fig_ood_10x_suite():
                 color=OURS if i == 4 else INK)
 
     ax.set_yticks(y4)
-    yt = ax.set_yticklabels(["Open-Loop", "Always", "w/o VoI", "Frozen 8B", "Wakeup\nLoRA"], fontsize=5.9)
+    yt = ax.set_yticklabels(["Open-Loop", "Always", "w/o VoI", "Frozen 8B", "BiContact\n(+LoRA)"], fontsize=5.8)
     yt[-1].set_fontweight("bold")
     yt[-1].set_color(OURS)
     ax.set_xlim(0, 148)
@@ -453,7 +453,7 @@ def build_fig_ood_10x_suite():
         ("always_biwm",  CONTEXT,     "--", "D", "white", 1.15, "Always (52s)"),
         ("static_mem",   THEIRS_DARK, "-",  "v", THEIRS_DARK, 1.30, "Static (30s)"),
         ("adaptive_v1",  THEIRS_LT,   "-",  "^", THEIRS_LT, 1.35, "Post-Fail (32s)"),
-        ("compliant_v2", OURS,        "-",  "o", OURS, 1.90, "PhysMem (31s)"),
+        ("compliant_v2", OURS,        "-",  "o", OURS, 1.90, "BiContact (31s)"),
     ]
     for k, col, ls, mk, mfc, lw, lbl in series:
         ax.plot(r5, d5[k]["succ"], color=col, linestyle=ls, linewidth=lw,
@@ -672,7 +672,7 @@ def build_fig_sim2real():
     xd = np.arange(len(doms))
     w = 0.28
     ax.bar(xd - w / 2, auc_no_rep, width=w, color=THEIRS, label="w/o Risk Replay")
-    ax.bar(xd + w / 2, auc_full, width=w, color=OURS, label="PhysBelief ($N{=}16$)")
+    ax.bar(xd + w / 2, auc_full, width=w, color=OURS, label="BiContact ($N{=}16$)")
 
     for i, (vn, vf) in enumerate(zip(auc_no_rep, auc_full)):
         ax.text(i - 0.03, vn + 0.006, f"{vn:.3f}", ha="right", va="bottom", fontsize=5.7, color=THEIRS_DARK)
