@@ -1,4 +1,4 @@
-# Spatio-Physical Reasoning for Open-World Embodied Manipulation
+# PhysBelief: Epistemic Visual Gating and One Bidirectional 3D Contact World Model for Physically Ambiguous Manipulation
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-ee4c2c?logo=pytorch&logoColor=white)](https://pytorch.org/)
@@ -6,12 +6,12 @@
 [![HuggingFace Dataset](https://img.shields.io/badge/HuggingFace-Dataset%20%26%20Checkpoints-ffd21e?logo=huggingface&logoColor=000)](https://huggingface.co/datasets/ShowRison/Spatio-Physical-Reasoning)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1e3a5f.svg)](LICENSE)
 
-> **From Passive Observation to Active Physical Interaction**: An end-to-end simulation, modeling, and benchmarking codebase for open-world embodied manipulation under visually ambiguous, cross-appearance, and non-stationary hidden physics.
+> Official implementation, simulation environments, benchmarks, and verified JSON logs for **PhysBelief** (*Spatio-Physical Reasoning for Physically Ambiguous Manipulation*).
 
 <p align="center">
   <a href="https://huggingface.co/datasets/ShowRison/Spatio-Physical-Reasoning"><strong>🤗 Dataset &amp; Checkpoints (HuggingFace)</strong></a>
   &nbsp;·&nbsp;
-  <a href="#key-verified-results"><strong>Benchmarks</strong></a>
+  <a href="#key-verified-paper-results"><strong>Paper Benchmarks</strong></a>
   &nbsp;·&nbsp;
   <a href="#quick-start"><strong>Quick Start</strong></a>
   &nbsp;·&nbsp;
@@ -19,64 +19,63 @@
 </p>
 
 <p align="center">
-  <img src="assets/teaser_franka_showcase.png" alt="7-DoF Franka Emika Panda MuJoCo Showcase" width="100%">
+  <img src="assets/physbelief_teaser.png" alt="PhysBelief Overview Teaser" width="100%">
 </p>
 
 ---
 
 ## Overview
 
-Visually identical or appearance-swapped objects can hide radically different physical properties—such as mass, center of mass, surface friction, wall fragility, hidden child-safety latches, or viscous joint damping. Passive visual policies systematically fail in these regimes, while always-probing strategies waste interaction budget on transparent or previously measured objects.
+Everyday robotic manipulation confronts partial observability whenever surface appearance conceals internal mass, center of mass, sliding friction, wall fragility, or mechanical interlocks. Scaling passive vision-language models (VLMs) from `2B` to `8B` improves visual semantics (`92.7% → 95.8%`) yet leaves active probing at `0%` and identical-twin accuracy pinned to the `50%` Fano bound, whereas unconditional probing (*Always-Probe*) spills adjacent open liquids (`17.1%`), wastes `4–5×` redundant probes across repeated grasps, and stalls on concealed latches.
 
-This repository provides a complete, reproducible implementation spanning four tightly coupled research pillars:
+**PhysBelief** resolves both failure modes on a torque-controlled 7-DoF Franka Emika Panda arm with four tightly integrated components:
 
-1. **Zero-RGB Cross-Appearance 3D Physical World Model** (`src/world_model/`, `src/paper_scale/`):
-   - Takes only local 3D point clouds (zero RGB channels) and parameterized manipulation actions to jointly predict forward motion responses, heteroscedastic physical posteriors, and irreversible failure risk (`1.98M` Multi-Scale EdgeConv + Set-Transformer architecture).
-   - Decouples physical dynamics from surface appearance so counterfactual paint/material swaps cause zero inference degradation.
-2. **Uncertainty-Calibrated VLM Prior & Anomaly Wakeup** (`src/vlm/`, `scripts/run_franka_s2_qwen3vl_lora.py`, `scripts/run_s2_paper_vlm_qlora.py`):
-   - Fine-tunes vision-language backbones (`Qwen3-VL-4B-Instruct` bf16 LoRA and `Qwen2.5-VL-7B-Instruct` 4-bit NF4 QLoRA) on counterfactual scenes to emit calibrated uncertainty ($\sigma$) rather than overconfident guesses, and to diagnose mid-stroke physical stalls (`clear_rail`, `child_latch`, `obstacle_block`, `friction_jam`).
-3. **Risk-Aware Evidence Escalation & Persistent Spatial-Physical Memory** (`src/belief/`):
-   - Routes low-risk tasks directly to execution and gates high-risk / high-uncertainty tasks through safe active probing before commitment.
-   - Maintains object-level persistent physical beliefs across tracked and occluded swaps via exact / Sinkhorn doubly-stochastic association, mutual-exclusion constraint propagation, causal precondition caching, and Mahalanobis conflict veto on secret refills or state changes.
-4. **Anchor-Guided Multi-Domain Sim-to-Real Calibration** (`src/calibration/`, `src/real/`):
-   - Freezes the `1.65M` zero-RGB 3D geometry encoder and adapts only the lightweight physical heads (`~309k` parameters) using a handful of physical anchor rollouts, outlier admission filtering, nominal risk replay, and rollback guards across shifted robot dynamics.
-
-<p align="center">
-  <img src="assets/benchmark_overview.png" alt="Verified Benchmark Overview" width="100%">
-</p>
+1. **Zero-RGB Bidirectional 3D Contact World Model (`1.98M`)** (`src/paper_scale/world_model_v2.py`, `src/phys_layer/bidirectional_layer.py`):
+   - Operates strictly on 512-point camera-backprojected depth clouds (zero RGB channels) and unified 500 Hz task-space wrist wrenches (`s_ee = r_lev q`, `F_ee = τ / r_lev`).
+   - Couples forward trajectory / expected-onset-force prediction (`f_fwd`), calibrated failure-risk & probe Value-of-Information (`f_risk`), and heteroscedastic $\beta$-NLL inverse belief updating (`f_inv`) in one backbone.
+2. **Training-Free Counterfactual Identifiability Gate (`CIG`) & VoI Probe Arbitration** (`src/phys_layer/counterfactual_gate.py`, `scripts/run_cig_epistemic_eval.py`):
+   - Queries any frozen VLM (`Qwen3-VL-4B/8B`, `Qwen2.5-VL-7B`) with an object-agnostic counterfactual invariance test (`0` weight edits, `ΔSem = 0.0 pp`, `97.1%–98.9%` identifiability F1), paired with world-model VoI gating (`VoI > 0.06`) to suppress redundant clear-vessel and hazardous probes.
+3. **Compliant-Onset Physical Memory (`PhysMem`) & Tactile-Verified `Wakeup-LoRA` Recovery** (`src/phys_layer/compliant_controller.py`, `scripts/run_ood_10x_benchmark.py`):
+   - Caches inverse world-model posteriors across rounds while monitoring 500 Hz vertical onset wrenches under a `7.3 N` compliant grip cap to detect and recover from silent mid-episode mass flips in flight.
+   - When an articulated pull stalls (`>5.8 N`), tactile-verified Top-2 recovery pairs a non-destructive `0.68` verification pull (`<0.72` snap limit) with lightweight `Wakeup-LoRA` stop diagnosis (`0/800` latch snaps) and 500 Hz PD home-pose transit between multi-step stations.
+4. **16-Anchor Multi-Domain Sim-to-Real Adaptation** (`src/calibration/`, `scripts/run_franka_s4_sim2real.py`):
+   - Freezes the `1.67M` zero-RGB 3D encoder and adapts only the `309k` physical heads via median bias refill, `2.6`-MAD outlier rejection, and nominal risk replay across shifted robot dynamics.
 
 ---
 
-## Key Verified Results
+## Key Verified Paper Results
 
-All numbers below are persisted verbatim in [`results/`](results/) and reproducible from the included scripts and Colab notebooks.
+All numbers reported in the paper are persisted verbatim in [`results/franka_7dof/`](results/franka_7dof/) and reproducible via `scripts/`.
 
-### 1. Full 7-DoF Franka Emika Panda MuJoCo Suite (`results/franka_7dof/`)
+### 1. Multi-Scale VLM Scaling Diagnosis & Zero-Training `CIG` Calibration
 
-Torque-controlled 500 Hz Operational Space Impedance Control (OSC) with frictional two-finger parallel grasping (zero weld constraints), Jacobian-projected wrist wrench estimation, real `mj_contactForce` crush sensing, real MuJoCo EGL depth backprojection, and physical mechanical interlocks.
-
-| Stage | Benchmark Scope | Verified Headline Metrics | Source JSON |
+| Setting / Backbone | Scope | Verified Headline Metrics | Source JSON |
 |---|---|---|---|
-| **Franka S1** | **20,880 rollouts** across 12 families (strict 8-seen / 4-unseen OOD + 480 EGL depth scans), `1.98M` Zero-RGB 3D World Model | Unseen OOD: **Lift Mass MAE = `0.0198 kg` (`R² = 0.995`)**, **Risk AUC = `0.948`**; Real EGL Depth: **Mass MAE = `0.0221 kg` (`R² = 0.992`)**, **Art. Damp `R² = 0.901`** | [`s1_franka_metrics.json`](results/franka_7dof/s1_franka_metrics.json) |
-| **Franka S2** | **`Qwen3-VL-4B-Instruct` bf16 LoRA (`r=32`)** on 1,000 train + 300 strictly unseen OOD scenes (shapes, countertops, rotary valve) | Opaque Overconf **`9.3% → 0.0%`**, Clear Mass MAE **`0.521 → 0.066 kg`**, `σ` Ratio **`1.43× → 6.00×`**, ECE **`0.260 → 0.060`**, 4-Class Stop Acc **`16.7% → 58.3%`** (`Macro-F1 0.091 → 0.576`) | [`s2_franka_qwen3vl_metrics.json`](results/franka_7dof/s2_franka_qwen3vl_metrics.json) |
-| **Franka S3** | **100% Physical Closed-Loop Four-Quadrant Benchmark**: 5 seeds × 80 = **400 OOD tasks/method** (**2,400 episodes** + 1,200 live VLM calls, unbroken Q4 chains) | **Ours Full: `78.8 ± 1.9%` Success** (`p = 1.18e-4` vs Always-Probe ASID `57.0%`; vs Open-Loop VLM `27.3%`), **`15.0 ± 2.5%` Irrev. Fail** (`p = 1.49e-3` vs VLM `39.0%`), `Q1 = 100%`, `Q3 = 84%` | [`s3_franka_live_metrics.json`](results/franka_7dof/s3_franka_live_metrics.json) |
-| **Franka S4** | **Multi-Domain Sim-to-Real Calibration**: 3 shifted robot domains × `{0, 2, 4, 8, 16, 32}` anchors × 3 seeds (D3 strictly on unseen shapes) | Mean Mass MAE **`0.1627 → 0.0526 kg`** at 16 anchors (**`0.0467 kg`** at 32 anchors), Target Task Success **`32.1% → 96.0%`** (16a) / **`98.2%`** (32a), Risk AUC **`0.945`** | [`s4_franka_sim2real_metrics.json`](results/franka_7dof/s4_franka_sim2real_metrics.json) |
-| **Franka S5** | **Cross-Appearance Counterfactual Paint-Swap Ablation** (5 seeds × 40 = **200 closed-loop Franka episodes/method** on bit-identical XML) | **Decoupled Zero-RGB: `91.5%` Success / `1.0%` Irrev. Fail** vs. Entangled RGB+Force (`2.0%` / `26.5%`) and Entangled + Color DR (`70.5%` / `13.5%`) | [`s5_decoupling_metrics.json`](results/franka_7dof/s5_decoupling_metrics.json) |
+| **Passive VLM Scaling** (`Qwen3-VL-2B/4B/8B`, `Qwen2.5-VL-3B/7B`) | `360` clean 3-tier studio scenes (`T1 Congruent`, `T2 Counter-Intuitive`, `T3 Identical Twins`) | Semantics `92.7% → 95.8%`, `T1` `50.8% → 85.0%`, yet `T2` drops `45.8% → 18.3% → 33.3%`, `T3 = 50.0%` (Fano bound), **Active Probes = `0.0%`**, ECE `0.389–0.481` | [`vlm_scaling_diagnosis_360.json`](results/franka_7dof/vlm_scaling_diagnosis_360.json) |
+| **+ `CIG` (0-Train)** (`Qwen3-4B`, `Qwen3-8B`, `Qwen2.5-7B`) | Same `360` scenes + `120` non-cup articulated mechanisms (zero weight edits, `ΔSem = 0.0 pp`) | Identifiability F1 **`98.9%` / `97.1%` / `98.6%`**, `T2/T3` ECE **`0.052`** (`−87%` to `−89%`), `σ_op/σ_vis = 2.64×–3.71×`, **`100%`** T1-Clear / T2–T3 interactive / non-cup hidden-resistance recall | [`cig_epistemic_eval_3vlm.json`](results/franka_7dof/cig_epistemic_eval_3vlm.json) |
 
-### 2. Persistent Spatial-Physical Memory Benchmarks (`H2` & 24-Scenario OOD Suite)
+### 2. 10× Multi-Horizon Closed-Loop 7-DoF Franka OOD Suite (`6,700` Steps/Method · 5 Seeds)
 
-| Benchmark | Scope | Verified Headline Metrics | Source JSON |
+100% live 500 Hz MuJoCo 4.1.0 torque-controlled OSC with frictional two-finger parallel grasping (zero weld constraints), real EGL depth-camera backprojection, and zero simulator-oracle shortcuts ([`ood_suite_10x_5seed.json`](results/franka_7dof/ood_suite_10x_5seed.json)):
+
+| Benchmark | Horizon / Scale | Open-Loop VLM | Always-Probe + Bi-WM | **PhysBelief (Ours)** | Key Gain |
+|---|---|---|---|---|---|
+| **OOD-1 Unseen Rigid** | Short (`1,200` trials) | `50.0%` (`0.00` prb) | `99.2%` (`1.00` prb, `13.0s`) | **`98.5 ± 1.1%`** (`0.63` prb, `10.2s`) | **`−42%`** clear-vessel probes (`0.46 → 0.27`) |
+| **OOD-2 Hazard Probe** | Short (`800` trials) | `50.0%` (`50.0%` spill) | `82.4%` (`17.1%` spill, `13.0s`) | **`90.4 ± 2.1%`** (**`9.6%`** spill, **`9.5s`**) | **`+8.0 pp`** success, **`−44%`** spills, **`−27%`** time |
+| **OOD-3 Articulated** | Short (`800` trials) | `38.8%` (`184` snaps) | `19.1%` (`647` stalls, w/o VLM) | **`92.8 ± 1.1%`** (**`0/800`** snaps) | Eliminates all latch snaps via `Wakeup-LoRA` |
+| **OOD-4A 5-Round** | Long (`1,500` grasps) | `50.0%` (`27.5s`) | `99.7%` (`5.00` prb, `65.0s`) | **`97.7 ± 1.9%`** (**`0.75`** prb, **`33.1s`**) | **`−85%`** probes, **`−49.1%`** robot time |
+| **OOD-4B 3-Step Chain** | Long (`1,200` steps) | `0.0%` (`43.0%` irrev.) | `11.2%` (`9.0%` irrev.) | **`76.2 ± 2.0%`** (**`7.5%`** irrev.) | **`6.8×`** vs. Always-Probe, `−80.7%` Step 2+3 fails |
+| **OOD-5 R3 Mass Flip** | Long (`1,200` grasps) | — | `99.3/99.7%` (`4.00` prb, `52.0s`) | **`99.3/99.0%`** (`1.52` prb, **`31.0s`**) | vs. `0.7%` Static / `57.0%` Post-Fail (`−40.4%` time) |
+
+### 3. Bidirectional 3D World Model, RGB Decoupling, & 16-Anchor Sim-to-Real
+
+| Study | Scope | Verified Headline Metrics | Source JSON |
 |---|---|---|---|
-| **Franka MuJoCo H2 (5 Seeds)** | Tracked Swap (`A1`), Occluded Swap (`A2`), Secret Refill (`A3`), Multi-Session Drawer (`B`) | **Full Memory: `100.0%` Success & `0.0%` Irrev. Fail across all 4 scenarios**, reducing probes by **50–100%** vs. Always-Probe (`0.0` probes on `A1`; `1.0` vs `2.0` on `A2`/`A3`; `1.0` vs `3.0` on `B`) while avoiding Hard-ID (`40%` fail on `A2`) and No-Veto (`100%` fail on `A3`) collapse | [`h2_physmem_mujoco_5seed.json`](results/franka_7dof/h2_physmem_mujoco_5seed.json) |
-| **Stress Suite (v2)** | Bimodal hazards, large-$K$ Sinkhorn scaling ($K \in \{2,4,6,8\}$), compound detachment, noisy VLM | Exact mixture risk eliminates moment-matching false alarms (**`14.0% → 0.0%`**) and skewed-hazard failures (**`6.1% → 0.0%`**); **`100%` success** with **42–50% probe reduction** up to $K=8$ | [`physmem_v2_stress_benchmark.json`](results/physmem_v2_stress_benchmark.json) |
-| **24-Scenario OOD Suite (v3)** | **6 distinct domains × 4 scenarios × 100 episodes = 2,400 episodes** (Soft Produce, Mechanisms, 5–25 kg Warehouse, Thermal/Fluid Lab, 8 g Micro-Assembly, Unnamed Neural Latent) | **Spatial-Physical Memory: `99.96%` Success (`0.04%` Irrev. Fail)** vs. Reactive No-Memory (`23.3%` Success / `76.7%` Fail), with **50.0% fewer probes** than Always-Probe (`1.81` vs `3.63`) | [`physmem_v3_ood_24scenarios.json`](results/physmem_v3_ood_24scenarios.json) |
+| **3D World Model Generalization** | **20,880 rollouts** across 12 families (8 seen / 4 unseen OOD + 480 EGL depth scans), `1.98M` zero-RGB | Unseen OOD: **Lift MAE = `0.020 kg` (`R² = 0.995`)**, **Fwd `R² = 0.848`**, **Risk AUC = `0.948`**; EGL Depth: **Mass `R² = 0.992`**, **Damp `R² = 0.901`** | [`s1_franka_metrics.json`](results/franka_7dof/s1_franka_metrics.json) |
+| **Counterfactual Finish-Swap Decoupling** | `5` seeds × `40` = **`200` paired live Franka scenes/method** (`600` rollouts, identical clean-wrench training) | **Zero-RGB (Ours): `91.5 ± 6.4%` Succ. / `1.0%` Irrev.** vs. Entangled RGB+Force (`2.0%` / `26.5%`) and Entangled + Color DR (`70.5%` / `13.5%`) | [`s5_decoupling_metrics.json`](results/franka_7dof/s5_decoupling_metrics.json) |
+| **16-Anchor Sim-to-Real Adaptation** | `3` shifted 7-DoF Franka domains (`D1 Soft`, `D2 Stiff`, `D3 Severe OOD`) × `{0,2,4,8,16,32}` anchors × `3` seeds | Mean Mass MAE **`0.163 → 0.053 kg` (`−67.7%`)** at `16` anchors (`0.047 kg` at `32`), Lift Success **`32.1% → 96.0%`** (`98.2%` at `32`), Risk AUC **`0.945`** | [`s4_franka_sim2real_metrics.json`](results/franka_7dof/s4_franka_sim2real_metrics.json) |
 
-### 3. Colab Multi-Stage Suite (Phases 0–4 & Paper-Scale Stages S1–S4)
-
-| Track | Scope | Verified Results & Archived Tables |
-|---|---|---|
-| **Phases 0–4 (PoC)** | Identifiability probes (Gate 0), `0.219M` 3-head world model, `Qwen2.5-VL-7B` 4-bit QLoRA calibration & kitchen loop, 480-task Four-Quadrant benchmark, reality-gap calibration | [`phase3_main_table.tex`](results/phase3_main_table.tex), [`phase3_ablation_table.tex`](results/phase3_ablation_table.tex), [`phase4_sim2real_table.tex`](results/phase4_sim2real_table.tex) |
-| **Stages S1–S4 (12-Family Scale)** | 31,080 MuJoCo rollouts + `Qwen2.5-VL-7B` QLoRA (1,300 scenes) + 2,000 OOD tasks/method (`75.4 ± 4.0%` succ, `0` latch snaps vs `531`) + 3-domain anchor scaling (`-59.6%` MAE at 16a) | [`s1_ood_table.tex`](results/s1_ood_table.tex), [`s2_vlm_ood_table.tex`](results/s2_vlm_ood_table.tex), [`s3_main_table.tex`](results/s3_main_table.tex), [`s4_sim2real_scaling_table.tex`](results/s4_sim2real_scaling_table.tex) |
+*(Earlier exploratory memory stress suites `H2` / `v2` / `v3` and Colab PoC tracks `Phase 0–4` / `Stage S1–S4` are also archived under [`results/`](results/) and [`notebooks/`](notebooks/).)*
 
 ---
 
@@ -85,32 +84,34 @@ Torque-controlled 500 Hz Operational Space Impedance Control (OSC) with friction
 ```text
 Spatio-Physical-Reasoning/
 ├── assets/
+│   ├── physbelief_teaser.png                # Paper Figure 1 Teaser overview
 │   ├── teaser_franka_showcase.png           # 7-DoF Franka MuJoCo scene gallery
-│   ├── benchmark_overview.png               # Verified quantitative benchmark summary
-│   └── eval_scenes/                         # Synthetic kitchen OOD scenes for Stage S2
+│   ├── benchmark_overview.png               # Extended benchmark overview
+│   └── eval_scenes/                         # Counterfactual evaluation scenes
 ├── src/
-│   ├── sim/                                 # MuJoCo counterfactual kitchen & tabletop envs (Phase 0-4)
-│   ├── franka/                              # 7-DoF Franka Panda OSC + parallel-gripper closed-loop env
-│   ├── world_model/                         # Pure-PyTorch appearance-agnostic 3-head world model
-│   ├── paper_scale/                         # 12-family 3D objects, 1.98M EdgeConv+SetTransformer WM, S2 dataset
-│   ├── vlm/                                 # Qwen2.5-VL 4-bit NF4 QLoRA calibration utilities
-│   ├── belief/                              # Spatial-physical memory, exact/Sinkhorn association, risk planner
-│   ├── benchmark/                           # Four-quadrant evaluation & stress-test engines
-│   ├── calibration/                         # Anchor-guided Sim-to-Real calibration & BayesSim refill
-│   └── real/                                # Detached hardware deployment skeleton & admission/rollback bank
+│   ├── phys_layer/                          # Core PhysBelief control stack:
+│   │   ├── counterfactual_gate.py           #   - Training-free Counterfactual Identifiability Gate (CIG)
+│   │   ├── bidirectional_layer.py           #   - Bidirectional 3D World Model wrapper, VoI gate & PhysMem
+│   │   └── compliant_controller.py          #   - 7.3 N compliant-onset lift, safe articulated recovery & PD home
+│   ├── franka/                              # 7-DoF Franka Panda 500 Hz OSC + parallel-gripper MuJoCo env
+│   ├── paper_scale/                         # 12-family 3D objects, 1.98M EdgeConv+Set-Transformer WM, Wakeup-LoRA data
+│   ├── belief/                              # General spatial-physical memory & Sinkhorn/exact association engine
+│   ├── calibration/                         # Anchor-guided Sim-to-Real calibration, MAD gate & BayesSim refill
+│   ├── sim/ · vlm/ · benchmark/ · real/     # Auxiliary MuJoCo envs, QLoRA utils, stress suites & real-robot hooks
 ├── scripts/
 │   ├── download_franka_assets.sh            # Sparse-clones official MuJoCo Menagerie franka_emika_panda
-│   ├── run_phase0_probe.py ... run_phase4_sim2real.py
-│   ├── run_s1_paper_world_model.py ... run_s4_paper_sim2real_scaling.py
-│   ├── run_franka_s1_world_model.py ... run_franka_s5_decoupling_ablation.py
-│   ├── run_franka_h2_physmem_benchmark.py
-│   ├── run_physmem_v2_stress_benchmark.py
-│   ├── run_physmem_v3_ood_benchmark.py
-│   ├── verify_franka_closed_loop_physics.py
-│   └── record_*.py                          # MuJoCo comparison video & demo renderers
-├── notebooks/                               # Clean, executable Google Colab notebooks (01-09)
-├── results/                                 # Verified JSON metrics & publication LaTeX tables
-├── tests/                                   # Unit tests (`unittest`) for memory, XML, and benchmark logic
+│   ├── run_vlm_scaling_diagnosis.py         # 360-scene 5-VLM three-tier scaling diagnosis (Table 2, Fig. 3a)
+│   ├── run_cig_epistemic_eval.py            # 3-VLM zero-training CIG calibration + 120 articulated test (Table 2, Fig. 3b)
+│   ├── run_ood_10x_benchmark.py             # 10x 5-seed 6,700-step closed-loop OOD suite (Table 3, Fig. 4)
+│   ├── run_franka_s1_world_model.py         # 20,880-rollout zero-RGB 3D world model training & OOD eval (Table 5, Fig. 5)
+│   ├── run_franka_s2_qwen3vl_lora.py        # Counterfactual Wakeup-LoRA adapter training on Qwen3-VL-4B
+│   ├── run_franka_s4_sim2real.py            # 3-domain 16-anchor Sim-to-Real scaling (Table 6, Fig. 6)
+│   ├── run_franka_s5_decoupling_ablation.py # Counterfactual finish-swap RGB decoupling ablation (Table 4, Table A.5)
+│   ├── build_paper_figures.py               # Reproduces all publication vector PDF plots (Figs. 3–6, A.1)
+│   └── record_*.py                          # MuJoCo qualitative comparison video renderers
+├── results/franka_7dof/                     # Verbatim verified JSON metrics backing every paper table & plot
+├── tests/                                   # Unit tests (`unittest`) for CIG, PhysMem, XML builders & JSON integrity
+├── notebooks/                               # Executable Google Colab notebooks (01–09)
 ├── requirements.txt
 ├── pyproject.toml
 └── LICENSE
@@ -130,13 +131,13 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# Optional: install VLM fine-tuning dependencies (Qwen2.5-VL / Qwen3-VL)
+# Optional: install VLM inference & LoRA dependencies (Qwen2.5-VL / Qwen3-VL)
 pip install -e ".[vlm,video]"
 ```
 
 ### 2. Download Datasets & Pretrained Checkpoints (HuggingFace)
 
-All 20,880 7-DoF Franka physical rollouts (`rollouts_s1/`), 1,300 counterfactual RGB calibration scenes (`vlm_calibration_s2/`), pretrained world-model & `Qwen3-VL-4B` LoRA checkpoints (`checkpoints/`), and demo rollout videos (`videos/`) are hosted on HuggingFace at [`ShowRison/Spatio-Physical-Reasoning`](https://huggingface.co/datasets/ShowRison/Spatio-Physical-Reasoning):
+All 20,880 7-DoF Franka physical rollouts (`rollouts_s1/`), 1,300 counterfactual RGB calibration scenes (`vlm_calibration_s2/`), pretrained zero-RGB world-model & `Wakeup-LoRA` (`Qwen3-VL-4B`) checkpoints (`checkpoints/`), and demo rollout videos (`videos/`) are hosted on HuggingFace at [`ShowRison/Spatio-Physical-Reasoning`](https://huggingface.co/datasets/ShowRison/Spatio-Physical-Reasoning):
 
 ```bash
 pip install -q huggingface_hub
@@ -153,59 +154,55 @@ cp -r hf_bundle/checkpoints/* checkpoints/
 
 ### 3. Fetch Official 7-DoF Franka Panda Assets (MuJoCo Menagerie)
 
-The 7-DoF Franka suite uses the official Apache-2.0 `franka_emika_panda` MJCF model from [google-deepmind/mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie). Fetch it into `assets/franka_emika_panda/` with one command (or point `FRANKA_PANDA_DIR` to an existing local copy):
-
 ```bash
 bash scripts/download_franka_assets.sh
 ```
 
-### 4. Run Unit Tests & CPU Memory Benchmarks
-
-Verify the belief engine, Sinkhorn/exact association math, conflict veto logic, and MuJoCo XML scene builders locally (no GPU required):
+### 4. Run Unit Tests & Regenerate Paper Vector Figures (CPU)
 
 ```bash
+# Run all 82 unit tests (CIG epistemic gate, PhysMem, XML scene builders, JSON integrity)
 PYTHONPATH=. python -m unittest discover -s tests -v
 
-# Run the v2 multimodal / large-K stress suite & v3 24-scenario OOD benchmark
-PYTHONPATH=. python scripts/run_physmem_v2_stress_benchmark.py
-PYTHONPATH=. python scripts/run_physmem_v3_ood_benchmark.py
-
-# Run analytic H2 benchmark (no MuJoCo GPU checkpoint required)
-PYTHONPATH=. python scripts/run_franka_h2_physmem_benchmark.py --backend analytic
+# Regenerate all empirical publication vector PDF plots from verified JSONs into ./figures_out/
+PYTHONPATH=. python scripts/build_paper_figures.py
 ```
 
-### 5. Reproduce the 7-DoF Franka GPU Suite (`S1`–`S5` & `H2`)
+### 5. Reproduce the Full PhysBelief 7-DoF Franka GPU Suite
 
-All 7-DoF scripts default to saving data, checkpoints, and results relative to the repository root (override via `SPR_WORK_DIR=/path/to/workdir` and `QWEN3_VL_MODEL_ID=Qwen/Qwen3-VL-4B-Instruct`):
+All scripts default to paths relative to the repository root (override via `SPR_WORK_DIR=/path/to/workdir` and optional local model paths `QWEN3_4B_LOCAL_DIR`, `QWEN3_8B_LOCAL_DIR`, `QWEN25_7B_LOCAL_DIR`):
 
 ```bash
 export MUJOCO_GL=egl
 export PYTHONPATH=.
 
-# Stage S1: Collect 20,880 7-DoF rollouts & train the 1.98M Zero-RGB 3D World Model
+# 1. Zero-RGB Bidirectional 3D Contact World Model (20,880 rollouts, 12 families)
 python scripts/run_franka_s1_world_model.py
 
-# Stage S2: Render 1,300 Franka counterfactual scenes & fine-tune Qwen3-VL-4B LoRA
+# 2. Multi-scale Passive VLM Scaling Diagnosis (N=360, 5 frozen VLMs)
+python scripts/run_vlm_scaling_diagnosis.py
+
+# 3. Training-Free Counterfactual Identifiability Gate (CIG) across 3 Frozen VLMs + 120 Articulated
+python scripts/run_cig_epistemic_eval.py
+
+# 4. Counterfactual Wakeup-LoRA Adapter Training (Qwen3-VL-4B bf16, r=32)
 python scripts/run_franka_s2_qwen3vl_lora.py
 
-# Stage S3: Run 100% physical 7-DoF closed-loop Four-Quadrant benchmark (2,400 episodes)
-python scripts/run_franka_s3_physical_closed_loop.py
+# 5. 10x Multi-Horizon Closed-Loop OOD Benchmark Suite (6,700 live steps/method, 5 seeds; use --scale 1 for fast pilot)
+python scripts/run_ood_10x_benchmark.py --scale 10
 
-# Stage S4: Multi-domain Sim-to-Real anchor scaling across 3 shifted Franka domains
-python scripts/run_franka_s4_sim2real.py
-
-# Stage S5: Cross-appearance counterfactual paint-swap decoupling ablation
+# 6. Counterfactual Finish-Swap RGB-Contact Decoupling Ablation (600 live Franka rollouts)
 python scripts/run_franka_s5_decoupling_ablation.py
 
-# H2 Persistent Physical Memory 5-seed MuJoCo benchmark
-python scripts/run_franka_h2_physmem_benchmark.py --backend mujoco
+# 7. Multi-Domain 16-Anchor Sim-to-Real Adaptation (3 shifted Franka domains)
+python scripts/run_franka_s4_sim2real.py
 ```
 
 ---
 
 ## Google Colab Notebooks (`notebooks/`)
 
-Every proof-of-concept phase (`Phase 0–4`) and large-scale 12-family benchmark (`Stage S1–S4`) is packaged as a clean, self-contained Colab notebook that clones this repository directly:
+Self-contained exploratory notebooks covering Phases 0–4 and 12-family paper-scale stages:
 
 | Notebook | Stage | Recommended Runtime | Launch |
 |---|---|---|---|
@@ -214,10 +211,10 @@ Every proof-of-concept phase (`Phase 0–4`) and large-scale 12-family benchmark
 | `03_phase2_vlm_and_case.ipynb` | Qwen2.5-VL-7B QLoRA Calibration, Belief Bus & Kitchen Loop | L4 / A100 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/olicy666/Spatio-Physical-Reasoning/blob/main/notebooks/03_phase2_vlm_and_case.ipynb) |
 | `04_phase3_benchmark.ipynb` | Four-Quadrant Benchmark, Ablations & Color-Swap Stress | T4 / L4 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/olicy666/Spatio-Physical-Reasoning/blob/main/notebooks/04_phase3_benchmark.ipynb) |
 | `05_phase4_sim2real.ipynb` | Anchor-Guided Sim-to-Real Calibration & Rollback Guard | T4 / L4 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/olicy666/Spatio-Physical-Reasoning/blob/main/notebooks/05_phase4_sim2real.ipynb) |
-| `06_s1_paper_world_model.ipynb` | Stage S1: 31,080 Rollouts & 1.98M 12-Family World Model | T4 / A100 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/olicy666/Spatio-Physical-Reasoning/blob/main/notebooks/06_s1_paper_world_model.ipynb) |
-| `07_s2_paper_vlm_qlora.ipynb` | Stage S2: Qwen2.5-VL-7B 4-bit QLoRA (1,300 OOD Scenes) | T4 / L4 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/olicy666/Spatio-Physical-Reasoning/blob/main/notebooks/07_s2_paper_vlm_qlora.ipynb) |
-| `08_s3_paper_benchmark.ipynb` | Stage S3: 2,000-Task Unseen-OOD Four-Quadrant Suite | GPU / CPU | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/olicy666/Spatio-Physical-Reasoning/blob/main/notebooks/08_s3_paper_benchmark.ipynb) |
-| `09_s4_paper_sim2real.ipynb` | Stage S4: 3-Domain Sim-to-Real Anchor Scaling | GPU / CPU | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/olicy666/Spatio-Physical-Reasoning/blob/main/notebooks/09_s4_paper_sim2real.ipynb) |
+| `06_s1_paper_world_model.ipynb` | 12-Family Zero-RGB World Model (31,080 Rollouts) | T4 / A100 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/olicy666/Spatio-Physical-Reasoning/blob/main/notebooks/06_s1_paper_world_model.ipynb) |
+| `07_s2_paper_vlm_qlora.ipynb` | Qwen2.5-VL-7B 4-bit QLoRA (1,300 OOD Scenes) | T4 / L4 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/olicy666/Spatio-Physical-Reasoning/blob/main/notebooks/07_s2_paper_vlm_qlora.ipynb) |
+| `08_s3_paper_benchmark.ipynb` | 2,000-Task Unseen-OOD Closed-Loop Suite | GPU / CPU | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/olicy666/Spatio-Physical-Reasoning/blob/main/notebooks/08_s3_paper_benchmark.ipynb) |
+| `09_s4_paper_sim2real.ipynb` | 3-Domain Sim-to-Real Anchor Scaling | GPU / CPU | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/olicy666/Spatio-Physical-Reasoning/blob/main/notebooks/09_s4_paper_sim2real.ipynb) |
 
 ---
 
