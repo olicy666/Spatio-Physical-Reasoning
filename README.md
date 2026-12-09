@@ -72,6 +72,32 @@ From [`results/openworld_clutter_closed_loop.json`](results/openworld_clutter_cl
 | **Suite C: Cluttered Articulated** | `5` seeds × `40` = `200` unseen mechanisms | **`BiContact-10x`**: `48.0%` succ, **`30.4%`** damage-free execution on latched mechanisms (vs `0.0%` open-loop, `6.2%` Legacy `1×`), `+0.053` utility (`+0.133` over open-loop). |
 | **Suite D: 16-Anchor Domain Shift** | `32` anchor ∩ `33` test disjoint OOD target assets (shared clutter pool) × `5` draws × `180` test | Mass-only calibration (`16` weighed reference probes, fixed shrinkage `k/(k+4)`) cuts mass MAE **`−37.0%`** on Gain+Bias (`0.278 → 0.175 kg`) and **`−35.9%`** on Compound (`0.251 → 0.161 kg`), while full-anchor calibration lowers Brier `−2.5%` (Slip+Pad) and `−8.6%` (Fragile+Depth). |
 
+### 2b. Real-Image Visual–Physical Decoupling (`DINOv2 ViT-L/14` & `ResNet-50`, `26,500` Zero-Teleport Home-to-Tray Episodes)
+
+From [`results/real_image_48k_decoupling.json`](results/real_image_48k_decoupling.json) and [`results/real_image_48k_home_to_tray.json`](results/real_image_48k_home_to_tray.json) (`68k` synchronized UV-mapped RGB-D dataset over `136` scanned meshes + `12` seamless triplanar materials; continuous 500 Hz `PANDA_HOME_Q → Tray` with `0.50 s` physical `tray_pad` contact verification; `1,600` seen VoI calibration + `24,900` OOD rollouts):
+
+| Policy (`48k` Real-Image) | Suite A Succ. (360) | Force-Lim Exc. | Suite A Util | B1 Swap Flips (D–L / N–L) | B2 Alw. Both (300 pr) | B2 Uniform mMAE |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed Effort `0.22` / `0.58` | `44.7%` / `35.3%` | `1.7%` / `49.2%` | `+0.432` / `+0.053` | — | `0.3%` / `0.0%` | — |
+| `DINOv2` Native / Native + Pixel-DR | `52.5%` / `53.3%` | `18.6%` / `17.8%` | `+0.348` / `+0.346` | `32.3%` / `17.3%` (`16.7%`) | `—` / **`48.3%`** | `0.0921 kg` |
+| `DINOv2` Corr. / Corr. + Pixel-DR | `53.9%` / `52.5%` | `15.6%` / `15.3%` | `+0.385` / `+0.352` | `42.7%` / `25.7%` (`22.3%`) | `45.7%` / `44.7%` | `0.0823 / 0.0844 kg` |
+| `DINOv2` Shuffled-RGB / Fixed-Donor | `54.2%` / — | `15.6%` / — | `+0.379` / — | `11.3%` / **`0.0%`** | — | — |
+| `ResNet-50` Native + Pixel-DR | `54.7%` | `11.7%` | `+0.395` | `10.0%` (`14.7%`) | `46.7%` | `0.0950 kg` |
+| `ResNet-50` Corr. / Corr. + Pixel-DR | `47.8%` / **`55.3%`** | `23.6%` / `15.3%` | `+0.279` / `+0.391` | `37.3%` / `24.0%` (`18.3%`) | `—` / `44.7%` | `0.0872 kg` |
+| **`BiContact Zero-RGB (VoI, Ours)`** | **`55.3%`** | **`10.0%`** | **`+0.414`** | **`0.0% / 0.0%`** (`59.3%` succ.) | `43.0%` (`40.7%` VoI) | `0.0852 kg` |
+
+### 2c. Causally-Coupled 240 mm Drawer-Extract-Place Chain with Real Visible Damage (`720` Episodes)
+
+From [`results/causal_drawer_chain_eval.json`](results/causal_drawer_chain_eval.json) (`90` parameterized unseen trials × `8` policies, real EGL vessel depth clouds, shear-pin red child latch, permanently collapsible elasto-plastic cup walls, rigid-sphere droplet cup proxy, `0.50 s` coaster-contact checks):
+
+| Policy (Shared Motion Controller) | S1 Safe Open | S2 Intact | Full 3-Stage | Latch Sheared | Post-S1 Wall Crush | Max Collapse | Probe mMAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Blind Open-Loop (`0.18` / `0.84`) | `35.6%` / `35.6%` | `22.2%` / `13.3%` | `4.4%` / `1.1%` | `64.4%` / `64.4%` | `0.0%` / `34.4%` (`96.7%` unterm.) | `0.77` / `14.55 mm` | — |
+| Shared-S1 + Prior-Only Effort | `98.9%` | `31.1%` | `4.4%` | `0.0%` | `93.3%` | `14.38 mm` | — |
+| Shared-S1 + Analytical `Fz/g` Rule | `98.9%` | **`95.6%`** | `51.1%` | `0.0%` | `33.3%` | `6.87 mm` | `0.207 kg` |
+| Shared-S1 + `BiContact` w/ Mass Clamp | `98.9%` | `85.6%` | `65.6%` | `0.0%` | `10.0%` | `3.54 mm` | **`0.120 kg`** |
+| **Shared-S1 + `BiContact` Pure Argmax (Zero-Shot)** | **`98.9%`** | `82.2%` | **`66.7%`** | **`0.0%`** | **`5.6%`** | **`3.22 mm`** | **`0.120 kg`** |
+
 ### 3. VLM Scaling Diagnosis, Counterfactual Gating & Multi-Horizon Kitchen Suite (`BiContact-1x`, `6,700` Steps/Method)
 
 | Benchmark | Scope | Open-Loop VLM | Always-Probe + Bi-WM | **BiContact-1x (Ours)** | Source JSON |
@@ -90,10 +116,13 @@ From [`results/openworld_clutter_closed_loop.json`](results/openworld_clutter_cl
 ```text
 Spatio-Physical-Reasoning/
 ├── src/
-│   ├── openworld/                           # Open-World 10x Cluttered BiContact Stack (5.17M):
+│   ├── openworld/                           # Open-World 10x Cluttered & Textured BiContact Stack (5.17M):
 │   │   ├── asset_library.py                 #   - 188 verified 3D assets (YCB/GSO/LIBERO + 52 proc/art)
 │   │   ├── clutter_franka_env.py            #   - 500 Hz multi-object cluttered 7-DoF Franka MuJoCo env
-│   │   └── bicontact_openworld_model.py     #   - 5.17M Dual-Stream Metric Zero-RGB World Model + ablations
+│   │   ├── bicontact_openworld_model.py     #   - 5.17M Dual-Stream Metric Zero-RGB World Model + ablations
+│   │   ├── textured_pick_and_place.py       #   - UV-textured zero-teleport Home-to-Tray PnP env (0.50 s check)
+│   │   ├── vision_backbones.py              #   - Frozen DINOv2 ViT-L/14-reg4, ResNet-50 & pre-encoder Pixel-DR
+│   │   └── causal_drawer_chain_env.py       #   - 240 mm drawer chain w/ shearing latch, collapsible walls & droplets
 │   ├── phys_layer/                          # Multi-Horizon BiContact-1x control stack (CF gate, memory, recovery)
 │   ├── franka/                              # 7-DoF Franka Panda 500 Hz OSC + parallel-gripper MuJoCo env
 │   ├── paper_scale/                         # 12-family objects, 1.98M EdgeConv+Set-Transformer WM, Wakeup-LoRA
@@ -104,7 +133,12 @@ Spatio-Physical-Reasoning/
 │   ├── audit_openworld_paired_stats.py      # Paired asset-clustered 95% bootstrap CIs, coverage & CPU latency
 │   ├── run_openworld_clutter_closed_loop.py # 13,700-ep live closed-loop (Suites A/B1/B2/C) + Suite D shift
 │   ├── run_suiteA_risk_weight_sensitivity.py# Fresh 500-scene fragility-weight sensitivity audit
-│   ├── build_openworld_figures.py           # Reproduces Open-World scaling, decoupling & clutter gallery PDFs
+│   ├── build_textured_visual_assets.py      # Build aligned UV meshes + 12 seamless triplanar materials
+│   ├── collect_real_image_48k.py · train_real_image_decoupling.py # 68k real-image RGB-D + 12 DINOv2/ResNet50 models
+│   ├── eval_home_to_tray_real_image.py      # 26,500-exec zero-teleport Home-to-Tray benchmark (Suites A/B1/B2)
+│   ├── eval_causal_drawer_chain.py · verify_gate3_causal_chain.py # 720-ep drawer chain attribution + dual-dt Gate 3
+│   ├── record_optionA_flagship_videos.py    # Bit-for-bit log-reconciled flagship comparison videos
+│   ├── build_openworld_figures.py · build_optionA_figures.py # Reproduces all Open-World & Option A vector PDFs
 │   ├── build_paper_figures.py               # Reproduces VLM scaling, 6,700-step OOD & 1x shift PDFs
 │   └── run_ood_10x_benchmark.py · run_vlm_scaling_diagnosis.py · run_cig_epistemic_eval.py · run_franka_s*.py
 ├── results/                                 # Verbatim verified JSON metrics & hero studio renders
