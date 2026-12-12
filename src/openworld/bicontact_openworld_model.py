@@ -347,6 +347,7 @@ class BiContactOpenWorldModel(nn.Module):
         geometry_mode: str = "dual_stream",
         vis_rgb_dim: int = 0,
         n_risk_heads: int = 5,
+        vis_num_tokens: int = 65,
     ):
         super().__init__()
         self.act_dim = act_dim
@@ -356,6 +357,7 @@ class BiContactOpenWorldModel(nn.Module):
         self.geometry_mode = geometry_mode
         self.vis_rgb_dim = vis_rgb_dim
         self.n_risk_heads = n_risk_heads
+        self.vis_num_tokens = vis_num_tokens
 
         nhead = 8 if (d_model % 8 == 0) else 4
         if geometry_mode == "rgb_only_2d":
@@ -382,6 +384,40 @@ class BiContactOpenWorldModel(nn.Module):
                 nn.LayerNorm(d_model),
                 nn.GELU(),
             )
+            self.sp2d_proj = None
+            self.sp2d_pos = None
+            self.sp2d_tr = None
+            self.sp2d_cls_proj = None
+        elif geometry_mode == "spatial_2d_tokens":
+            assert vis_rgb_dim > 0, "geometry_mode='spatial_2d_tokens' requires vis_rgb_dim > 0"
+            self.encoder = None
+            self.vis_2d_stem = None
+            self.vis_2d_tok_proj = None
+            self.vis_2d_pos = None
+            self.vis_2d_tr = None
+            self.vis_2d_global = None
+            # Iso-parameter (4.86M) & iso-Transformer (2 Pre-LN layers, 64+1 spatial tokens) Spatial-2D encoder!
+            # Preserves full 2D spatial patch layout via explicit 2D learnable positional embeddings (ZERO 3D depth!).
+            self.sp2d_proj = nn.Sequential(
+                nn.LayerNorm(vis_rgb_dim),
+                nn.Linear(vis_rgb_dim, 512),
+                nn.LayerNorm(512),
+                nn.GELU(),
+                nn.Linear(512, d_model),
+                nn.LayerNorm(d_model),
+                nn.GELU(),
+            )
+            self.sp2d_pos = nn.Parameter(torch.randn(1, vis_num_tokens, d_model) * 0.02)
+            sp_layer = nn.TransformerEncoderLayer(
+                d_model=d_model, nhead=nhead, dim_feedforward=d_model * 2,
+                dropout=0.05, activation="gelu", batch_first=True, norm_first=True,
+            )
+            self.sp2d_tr = nn.TransformerEncoder(sp_layer, num_layers=2, enable_nested_tensor=False)
+            self.sp2d_cls_proj = nn.Sequential(
+                nn.Linear(d_model, d_model),
+                nn.LayerNorm(d_model),
+                nn.GELU(),
+            )
         else:
             self.encoder = OpenWorldGeometryEncoder(
                 d_model=d_model, n_target_tokens=64, n_clutter_tokens=32, geometry_mode=geometry_mode
@@ -391,6 +427,10 @@ class BiContactOpenWorldModel(nn.Module):
             self.vis_2d_pos = None
             self.vis_2d_tr = None
             self.vis_2d_global = None
+            self.sp2d_proj = None
+            self.sp2d_pos = None
+            self.sp2d_tr = None
+            self.sp2d_cls_proj = None
 
         self.act_enc = nn.Sequential(
             nn.Linear(act_dim, 128),
@@ -408,8 +448,8 @@ class BiContactOpenWorldModel(nn.Module):
             nn.GELU(),
         )
 
-        # Optional RGB visual encoder — STRICTLY DISABLED (None) for BiContact Zero-RGB and Pure-2D!
-        if vis_rgb_dim > 0 and geometry_mode != "rgb_only_2d":
+        # Optional RGB visual encoder — STRICTLY DISABLED (None) for BiContact Zero-RGB and Pure-2D/Spatial-2D!
+        if vis_rgb_dim > 0 and geometry_mode not in ("rgb_only_2d", "spatial_2d_tokens"):
             self.vis_enc = nn.Sequential(
                 nn.Linear(vis_rgb_dim, 128),
                 nn.LayerNorm(128),
@@ -466,7 +506,7 @@ class BiContactOpenWorldModel(nn.Module):
             a = action.clone()
             a[:, 11:13] = 1.0  # remove clutter clearance channels
             return a
-        if self.geometry_mode in ("unit_sphere", "rgb_only_2d"):
+        if self.geometry_mode in ("unit_sphere", "rgb_only_2d", "spatial_2d_tokens"):
             a = action.clone()
             a[:, 10:13] = 0.5  # remove absolute metric grasp-width & clutter-clearance channels
             return a
@@ -489,6 +529,19 @@ class BiContactOpenWorldModel(nn.Module):
             tok = self.vis_2d_tok_proj(v0).view(v0.shape[0], 4, self.d_model) + self.vis_2d_pos
             tok = self.vis_2d_tr(tok)
             g_feat = tok.amax(dim=1) + 0.5 * tok.mean(dim=1) + self.vis_2d_global(v0)
+            act_in = self._mask_ablation_action(action)
+            q = self.act_enc(act_in).unsqueeze(1)
+            attn_out, _ = self.cross_attn(q, tok, tok, need_weights=False)
+            h_attn = self.ag_norm(q + attn_out).squeeze(1)
+            return self.ag_fuse(torch.cat([h_attn, g_feat], dim=-1))
+
+        if self.geometry_mode == "spatial_2d_tokens":
+            assert vis_rgb is not None and vis_rgb.ndim == 3, "vis_rgb (B, T, C) required for spatial_2d_tokens"
+            assert self.sp2d_proj is not None and self.sp2d_pos is not None and self.sp2d_tr is not None and self.sp2d_cls_proj is not None
+            tok = self.sp2d_proj(vis_rgb) + self.sp2d_pos[:, : vis_rgb.shape[1], :]
+            tok = self.sp2d_tr(tok)
+            sp = tok[:, 1:, :]
+            g_feat = sp.amax(dim=1) + 0.5 * sp.mean(dim=1) + self.sp2d_cls_proj(tok[:, 0, :])
             act_in = self._mask_ablation_action(action)
             q = self.act_enc(act_in).unsqueeze(1)
             attn_out, _ = self.cross_attn(q, tok, tok, need_weights=False)

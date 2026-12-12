@@ -176,6 +176,41 @@ class OpenWorldBiContactTests(unittest.TestCase):
         self.assertTrue(torch.equal(ps1, ps2))
         self.assertTrue(torch.equal(r1, r2))
 
+    @unittest.skipUnless(HAS_TORCH, "PyTorch required for neural model tests")
+    def test_spatial2d_tokens_zero_3d_invariance_and_layout_sensitivity(self) -> None:
+        torch.manual_seed(13)
+        m_sp = BiContactOpenWorldModel(
+            d_model=384, geometry_mode="spatial_2d_tokens", vis_rgb_dim=1024, vis_num_tokens=65
+        ).eval()
+        m3d = BiContactOpenWorldModel(d_model=384, geometry_mode="dual_stream", vis_rgb_dim=0).eval()
+        p_sp = count_parameters(m_sp)
+        p3d = count_parameters(m3d)
+        # Strictly iso-parameter (~5.2M vs 5.17M Zero-RGB!)
+        self.assertGreaterEqual(p_sp, int(p3d * 0.90))
+        self.assertLessEqual(p_sp, int(p3d * 1.25))
+
+        tpc_a = torch.randn(3, 128, 3) * 0.05
+        cpc_a = torch.randn(3, 64, 3) * 0.15
+        cm_a = torch.ones(3, 64)
+        tpc_b = torch.randn(3, 128, 3) * 50.0
+        cpc_b = torch.randn(3, 64, 3) * 50.0
+        cm_b = torch.zeros(3, 64)
+        act_a = torch.randn(3, 14)
+        act_b = act_a.clone()
+        act_b[:, 10:13] += 4.0
+        tok_a = torch.randn(3, 65, 1024)
+        tok_perm = tok_a.clone()
+        # Swap top-left and bottom-right spatial patches -> must change output!
+        tok_perm[:, 1:33, :] = tok_a[:, 33:65, :]
+        tok_perm[:, 33:65, :] = tok_a[:, 1:33, :]
+
+        with torch.no_grad():
+            h1 = m_sp.encode(tpc_a, cpc_a, cm_a, act_a, vis_rgb=tok_a)
+            h2 = m_sp.encode(tpc_b, cpc_b, cm_b, act_b, vis_rgb=tok_a)
+            h_sw = m_sp.encode(tpc_a, cpc_a, cm_a, act_a, vis_rgb=tok_perm)
+        self.assertTrue(torch.equal(h1, h2))
+        self.assertFalse(torch.allclose(h1, h_sw, atol=1e-4))
+
     @unittest.skipUnless(HAS_MUJOCO, "MuJoCo env required for archetype geometry tests")
     def test_all_52_procedural_and_articulated_archetypes(self) -> None:
         self.assertEqual(len(PROC_RIGID_SEEN), 24)
@@ -223,6 +258,14 @@ class OpenWorldBiContactTests(unittest.TestCase):
             self.assertEqual(len(p2d["offline_pure2d_runs"]), 4)
             self.assertEqual(p2d["suite_b1_material_swap"]["bicontact_zero_rgb_voi"]["dark_vs_light"]["any_action_flip_pct"], 0.0)
             self.assertGreater(p2d["suite_a_pnp"]["bicontact_zero_rgb_voi"]["success_pct"], p2d["suite_a_pnp"]["pure2d_dinov2_native_dr"]["success_pct"])
+        sp2d_p = res_dir / "real_image_48k_spatial2d_fair.json"
+        if sp2d_p.exists():
+            sp2d = json.loads(sp2d_p.read_text(encoding="utf-8"))
+            self.assertEqual(len(sp2d["offline_runs"]), 6)
+            self.assertEqual(sp2d["suite_b1_material_swap"]["bicontact_zero_rgb_voi"]["dark_vs_light"]["any_action_flip_pct"], 0.0)
+            self.assertGreater(sp2d["suite_a_pnp"]["bicontact_zero_rgb_voi"]["success_pct"], sp2d["suite_a_pnp"]["e2e_sp2d_dino_last2_dr_s42"]["success_pct"])
+            self.assertGreater(sp2d["suite_a_pnp"]["bicontact_zero_rgb_voi"]["success_pct"], sp2d["suite_a_pnp"]["e2e_sp2d_r50_s34_dr_s42"]["success_pct"])
+            self.assertIn("bicontact_zero_rgb_always", sp2d["suite_b2_physics_twins"])
 
 
 if __name__ == "__main__":
