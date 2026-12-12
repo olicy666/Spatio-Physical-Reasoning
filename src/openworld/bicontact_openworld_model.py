@@ -357,9 +357,41 @@ class BiContactOpenWorldModel(nn.Module):
         self.vis_rgb_dim = vis_rgb_dim
         self.n_risk_heads = n_risk_heads
 
-        self.encoder = OpenWorldGeometryEncoder(
-            d_model=d_model, n_target_tokens=64, n_clutter_tokens=32, geometry_mode=geometry_mode
-        )
+        nhead = 8 if (d_model % 8 == 0) else 4
+        if geometry_mode == "rgb_only_2d":
+            assert vis_rgb_dim > 0, "geometry_mode='rgb_only_2d' requires vis_rgb_dim > 0"
+            self.encoder = None
+            # Capacity-matched (~5.6M total) Pure-2D visual token encoder (ZERO 3D depth / point clouds!)
+            self.vis_2d_stem = nn.Sequential(
+                nn.Linear(vis_rgb_dim, 640),
+                nn.LayerNorm(640),
+                nn.GELU(),
+                nn.Linear(640, 640),
+                nn.LayerNorm(640),
+                nn.GELU(),
+            )
+            self.vis_2d_tok_proj = nn.Linear(640, 4 * d_model)
+            self.vis_2d_pos = nn.Parameter(torch.zeros(1, 4, d_model))
+            v2d_layer = nn.TransformerEncoderLayer(
+                d_model=d_model, nhead=nhead, dim_feedforward=d_model * 2,
+                dropout=0.05, activation="gelu", batch_first=True, norm_first=True,
+            )
+            self.vis_2d_tr = nn.TransformerEncoder(v2d_layer, num_layers=1, enable_nested_tensor=False)
+            self.vis_2d_global = nn.Sequential(
+                nn.Linear(640, d_model),
+                nn.LayerNorm(d_model),
+                nn.GELU(),
+            )
+        else:
+            self.encoder = OpenWorldGeometryEncoder(
+                d_model=d_model, n_target_tokens=64, n_clutter_tokens=32, geometry_mode=geometry_mode
+            )
+            self.vis_2d_stem = None
+            self.vis_2d_tok_proj = None
+            self.vis_2d_pos = None
+            self.vis_2d_tr = None
+            self.vis_2d_global = None
+
         self.act_enc = nn.Sequential(
             nn.Linear(act_dim, 128),
             nn.LayerNorm(128),
@@ -368,7 +400,6 @@ class BiContactOpenWorldModel(nn.Module):
             nn.LayerNorm(d_model),
             nn.GELU(),
         )
-        nhead = 8 if (d_model % 8 == 0) else 4
         self.cross_attn = nn.MultiheadAttention(embed_dim=d_model, num_heads=nhead, dropout=0.05, batch_first=True)
         self.ag_norm = nn.LayerNorm(d_model)
         self.ag_fuse = nn.Sequential(
@@ -377,8 +408,8 @@ class BiContactOpenWorldModel(nn.Module):
             nn.GELU(),
         )
 
-        # Optional RGB visual encoder — STRICTLY DISABLED (None) for BiContact Zero-RGB!
-        if vis_rgb_dim > 0:
+        # Optional RGB visual encoder — STRICTLY DISABLED (None) for BiContact Zero-RGB and Pure-2D!
+        if vis_rgb_dim > 0 and geometry_mode != "rgb_only_2d":
             self.vis_enc = nn.Sequential(
                 nn.Linear(vis_rgb_dim, 128),
                 nn.LayerNorm(128),
@@ -435,7 +466,7 @@ class BiContactOpenWorldModel(nn.Module):
             a = action.clone()
             a[:, 11:13] = 1.0  # remove clutter clearance channels
             return a
-        if self.geometry_mode == "unit_sphere":
+        if self.geometry_mode in ("unit_sphere", "rgb_only_2d"):
             a = action.clone()
             a[:, 10:13] = 0.5  # remove absolute metric grasp-width & clutter-clearance channels
             return a
@@ -450,6 +481,21 @@ class BiContactOpenWorldModel(nn.Module):
         vis_rgb: Optional[torch.Tensor] = None,
         fps_cache: Optional[Dict[str, torch.Tensor]] = None,
     ) -> torch.Tensor:
+        if self.geometry_mode == "rgb_only_2d":
+            assert vis_rgb is not None, "vis_rgb required when geometry_mode == 'rgb_only_2d'"
+            assert self.vis_2d_stem is not None and self.vis_2d_tok_proj is not None
+            assert self.vis_2d_pos is not None and self.vis_2d_tr is not None and self.vis_2d_global is not None
+            v0 = self.vis_2d_stem(vis_rgb)
+            tok = self.vis_2d_tok_proj(v0).view(v0.shape[0], 4, self.d_model) + self.vis_2d_pos
+            tok = self.vis_2d_tr(tok)
+            g_feat = tok.amax(dim=1) + 0.5 * tok.mean(dim=1) + self.vis_2d_global(v0)
+            act_in = self._mask_ablation_action(action)
+            q = self.act_enc(act_in).unsqueeze(1)
+            attn_out, _ = self.cross_attn(q, tok, tok, need_weights=False)
+            h_attn = self.ag_norm(q + attn_out).squeeze(1)
+            return self.ag_fuse(torch.cat([h_attn, g_feat], dim=-1))
+
+        assert self.encoder is not None
         tok, g_feat = self.encoder(target_pc, clutter_pc, clutter_mask, fps_cache=fps_cache)
         act_in = self._mask_ablation_action(action)
         q = self.act_enc(act_in).unsqueeze(1)  # (B, 1, D)

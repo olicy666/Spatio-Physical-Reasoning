@@ -139,6 +139,43 @@ class OpenWorldBiContactTests(unittest.TestCase):
         with torch.no_grad():
             self.assertTrue(torch.equal(m_us.encode(tpc, cpc, cm, act_a), m_us.encode(tpc, cpc, cm, act_c)))
 
+    @unittest.skipUnless(HAS_TORCH, "PyTorch required for neural model tests")
+    def test_pure2d_strict_zero_3d_invariance_and_capacity(self) -> None:
+        torch.manual_seed(11)
+        m2d = BiContactOpenWorldModel(d_model=384, geometry_mode="rgb_only_2d", vis_rgb_dim=2048).eval()
+        m3d = BiContactOpenWorldModel(d_model=384, geometry_mode="dual_stream", vis_rgb_dim=0).eval()
+        p2d = count_parameters(m2d)
+        p3d = count_parameters(m3d)
+        # Pure-2D must be capacity-matched (~5.2-6.0M vs 5.17M Zero-RGB, never under-parameterized!)
+        self.assertGreaterEqual(p2d, p3d)
+        self.assertLessEqual(p2d, int(p3d * 1.25))
+
+        tpc_a = torch.randn(4, 128, 3) * 0.05
+        cpc_a = torch.randn(4, 64, 3) * 0.15
+        cm_a = torch.ones(4, 64)
+        tpc_b = torch.randn(4, 128, 3) * 50.0
+        cpc_b = torch.randn(4, 64, 3) * 50.0
+        cm_b = torch.zeros(4, 64)
+        act_a = torch.randn(4, 14)
+        act_b = act_a.clone()
+        act_b[:, 10:13] += 5.0
+        vis = torch.randn(4, 2048)
+        tau = torch.randn(4, 16)
+        bel = torch.rand(4, 5)
+        sig = torch.full((4, 5), 0.15)
+
+        with torch.no_grad():
+            h1 = m2d.encode(tpc_a, cpc_a, cm_a, act_a, vis_rgb=vis)
+            h2 = m2d.encode(tpc_b, cpc_b, cm_b, act_b, vis_rgb=vis)
+            pm1, ps1 = m2d.infer_inverse(tpc_a, cpc_a, cm_a, act_a, tau, vis_rgb=vis)
+            pm2, ps2 = m2d.infer_inverse(tpc_b, cpc_b, cm_b, act_b, tau, vis_rgb=vis)
+            r1 = m2d.predict_risk(tpc_a, cpc_a, cm_a, act_a, bel, sig, vis_rgb=vis)
+            r2 = m2d.predict_risk(tpc_b, cpc_b, cm_b, act_b, bel, sig, vis_rgb=vis)
+        self.assertTrue(torch.equal(h1, h2))
+        self.assertTrue(torch.equal(pm1, pm2))
+        self.assertTrue(torch.equal(ps1, ps2))
+        self.assertTrue(torch.equal(r1, r2))
+
     @unittest.skipUnless(HAS_MUJOCO, "MuJoCo env required for archetype geometry tests")
     def test_all_52_procedural_and_articulated_archetypes(self) -> None:
         self.assertEqual(len(PROC_RIGID_SEEN), 24)
@@ -180,6 +217,12 @@ class OpenWorldBiContactTests(unittest.TestCase):
             self.assertEqual(cl["n_logged_episodes"], 13700)
             self.assertEqual(cl["suites"]["paired_texture_swap"]["bicontact_10x_ours"]["full_swap_action_flip"]["mean"], 0.0)
             self.assertTrue(cl["suites"]["domain_shift_16anchor_openworld"]["asset_disjoint_verified"])
+        p2d_p = res_dir / "real_image_48k_pure2d_ablation.json"
+        if p2d_p.exists():
+            p2d = json.loads(p2d_p.read_text(encoding="utf-8"))
+            self.assertEqual(len(p2d["offline_pure2d_runs"]), 4)
+            self.assertEqual(p2d["suite_b1_material_swap"]["bicontact_zero_rgb_voi"]["dark_vs_light"]["any_action_flip_pct"], 0.0)
+            self.assertGreater(p2d["suite_a_pnp"]["bicontact_zero_rgb_voi"]["success_pct"], p2d["suite_a_pnp"]["pure2d_dinov2_native_dr"]["success_pct"])
 
 
 if __name__ == "__main__":
